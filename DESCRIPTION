@@ -52,7 +52,7 @@ Imports:
 	sf,
 	shiny,
 	sp,
-	statisfactory (>= 1.0.5),
+	statisfactory,
 	stats,
 	terra,
 	utils
@@ -64,7 +64,6 @@ Suggests:
 	rgbif,
 	rmarkdown
 LazyData: true
-LazyLoad: yes
 URL: https://adamlilith.github.io/enmSdmX/, https://github.com/adamlilith/enmSdmX
 BugReports: https://github.com/adamlilith/enmSdmX/issues
 Encoding: UTF-8
