@@ -118,6 +118,7 @@ Create an issue on \href{https://github.com/adamlilith/enmSdmX/issues}{GitHub}.
 \seealso{
 Useful links:
 \itemize{
+  \item \url{https://adamlilith.github.io/enmSdmX/}
   \item \url{https://github.com/adamlilith/enmSdmX}
   \item Report bugs at \url{https://github.com/adamlilith/enmSdmX/issues}
 }
