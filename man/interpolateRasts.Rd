@@ -17,36 +17,36 @@ interpolateRasts(
 )
 }
 \arguments{
-\item{rasts}{A "stack" of \code{SpatRasters}s.}
+\item{rasts}{A "stack" of SpatRasterss.}
 
-\item{interpFrom}{Numeric vector, one value per raster in \code{rasts}. Values represent "distance" along the set of rasters rasters (e.g., time).}
+\item{interpFrom}{Numeric vector, one value per raster in rasts. Values represent "distance" along the set of rasters rasters (e.g., time).}
 
 \item{interpTo}{Numeric vector, values of "distances" at which to interpolate the rasters.}
 
-\item{type}{Character. The type of model used to do the interpolation. Note that some of these (the first few) are guaranteed to go through every point being interpolated from. The second set, however, are effectively regressions so are not guaranteed to do through \emph{any} of the points. Note that some methods cannot handle cases where at least some series of cells have < a given number of non-\code{NA} values (e.g., smooth splines will not work if there are < 4 cells with non-\code{NA} values).
+\item{type}{Character. The type of model used to do the interpolation. Note that some of these (the first few) are guaranteed to go through every point being interpolated from. The second set, however, are effectively regressions so are not guaranteed to do through \emph{any} of the points. Note that some methods cannot handle cases where at least some series of cells have < a given number of non-NA values (e.g., smooth splines will not work if there are < 4 cells with non-NA values).
 \itemize{
-\item \code{linear}: A model based on linear segments "fastened" at each value of \code{interpFrom}. The segments will intersect each value being interpolated from.
-\item \code{spline}: A natural splines-based model. Splines will intersect each value being interpolated from.
-\item \code{gam}: A generalized additive model. Note that the GAM is \emph{not} guaranteed to intersect each value being interpolated from. Arguments to \code{\link[mgcv]{gam}} can be supplied via \code{...}. Especially note the \code{family} argument! You can use the \code{onFail} argument with this method since in some cases \code{\link[mgcv]{gam}} if there are too few data points.
-\item \code{glm}: A generalized linear model. Note that the GLM is \emph{not} guaranteed to intersect each value being interpolated from. Arguments to \code{\link[mgcv]{gam}} can be supplied via \code{...}. Especially note the \code{family} argument (the main reason for why you would use a GLM versus just linear interpolation)! You can use the \code{onFail} argument with this method since in some cases \code{\link[stats]{glm}} if there are too few data points.
-\item \code{ns}: A natural splines model. Note that the NS is \emph{not} guaranteed to intersect each value being interpolated from. Arguments to \code{\link{trainNS}} can be supplied via \code{...}. Especially note the \code{family} argument and the \code{df} argument! If \code{df} is not supplied, then the number of splines attempted will be equal to \code{1:(length(interpFrom) - 1)}. You can use the \code{onFail} argument with this method.
-\item \code{poly}: A polynomial model. This method constructs an \emph{n}-degree polynomial where \emph{n} = \code{length(interpFrom) - 1}. The most parsimonious model is then selected from all possible subsets of models (including an intercept-only model) using AICc. This method is \emph{not} guaranteed to intersect each value being interpolated from. Arguments to \code{\link{glm}} can be supplied via \code{...}. Especially note the \code{family} argument! If \code{family} is not supplied, then the response is assumed to have a Gaussian distribution. You can use the \code{onFail} argument with this method.
-\item \code{bs}: A basis-spline model. This method constructs a series of models with \emph{n}-degree basis-spline model where \emph{n} ranges from 3 to \code{length(interpFrom) - 1}. The most parsimonious model is then selected from all possible subsets of models (including an intercept-only model) using AICc. This method is \emph{not} guaranteed to intersect each value being interpolated from. Arguments to \code{\link{glm}} can be supplied via \code{...}. Especially note the \code{family} argument! If \code{family} is not supplied, then the response is assumed to have a Gaussian distribution. You can use the \code{onFail} argument with this method.
-\item \code{smooth.spline}: A smooth-spline model (see \code{\link{smooth.spline}}). This method is \emph{not} guaranteed to intersect each value being interpolated from. Arguments to \code{\link{smooth.spline}} can be supplied via \code{...}. Unlike some other methods, a \code{family} cannot be specified (Gaussian is assumed)! You can use the \code{onFail} argument with this method.
+\item linear: A model based on linear segments "fastened" at each value of interpFrom. The segments will intersect each value being interpolated from.
+\item spline: A natural splines-based model. Splines will intersect each value being interpolated from.
+\item gam: A generalized additive model. Note that the GAM is \emph{not} guaranteed to intersect each value being interpolated from. Arguments to \code{\link[mgcv:gam]{mgcv::gam()}} can be supplied via .... Especially note the family argument! You can use the onFail argument with this method since in some cases \code{\link[mgcv:gam]{mgcv::gam()}} if there are too few data points.
+\item glm: A generalized linear model. Note that the GLM is \emph{not} guaranteed to intersect each value being interpolated from. Arguments to \code{\link[mgcv:gam]{mgcv::gam()}} can be supplied via .... Especially note the family argument (the main reason for why you would use a GLM versus just linear interpolation)! You can use the onFail argument with this method since in some cases \code{\link[stats:glm]{stats::glm()}} if there are too few data points.
+\item ns: A natural splines model. Note that the NS is \emph{not} guaranteed to intersect each value being interpolated from. Arguments to \code{\link[=trainNS]{trainNS()}} can be supplied via .... Especially note the family argument and the df argument! If df is not supplied, then the number of splines attempted will be equal to 1:(length(interpFrom) - 1). You can use the onFail argument with this method.
+\item poly: A polynomial model. This method constructs an \emph{n}-degree polynomial where \emph{n} = length(interpFrom) - 1. The most parsimonious model is then selected from all possible subsets of models (including an intercept-only model) using AICc. This method is \emph{not} guaranteed to intersect each value being interpolated from. Arguments to \code{\link[=glm]{glm()}} can be supplied via .... Especially note the family argument! If family is not supplied, then the response is assumed to have a Gaussian distribution. You can use the onFail argument with this method.
+\item bs: A basis-spline model. This method constructs a series of models with \emph{n}-degree basis-spline model where \emph{n} ranges from 3 to length(interpFrom) - 1. The most parsimonious model is then selected from all possible subsets of models (including an intercept-only model) using AICc. This method is \emph{not} guaranteed to intersect each value being interpolated from. Arguments to \code{\link[=glm]{glm()}} can be supplied via .... Especially note the family argument! If family is not supplied, then the response is assumed to have a Gaussian distribution. You can use the onFail argument with this method.
+\item smooth.spline: A smooth-spline model (see \code{\link[=smooth.spline]{smooth.spline()}}). This method is \emph{not} guaranteed to intersect each value being interpolated from. Arguments to \code{\link[=smooth.spline]{smooth.spline()}} can be supplied via .... Unlike some other methods, a family cannot be specified (Gaussian is assumed)! You can use the onFail argument with this method.
 }}
 
-\item{onFail}{Either \code{NA} (default) or any one of \code{'linear'}, \code{'spline'}, or \code{'poly'}. If a method specified by \code{type} fails (i.e., because there are fewer than the required number of values to interpolate from), this method is used in its place. If this is \code{NA} and the method fails, then an error occurs.}
+\item{onFail}{Either NA (default) or any one of 'linear', 'spline', or 'poly'. If a method specified by type fails (i.e., because there are fewer than the required number of values to interpolate from), this method is used in its place. If this is NA and the method fails, then an error occurs.}
 
-\item{useRasts}{Logical. If \code{FALSE} (default), then the calculations are done using arrays. This can be substantially faster than using rasters (when \code{useRasts = TRUE}), but also run into memory issues.}
+\item{useRasts}{Logical. If FALSE (default), then the calculations are done using arrays. This can be substantially faster than using rasters (when useRasts = TRUE), but also run into memory issues.}
 
-\item{na.rm}{Logical, if \code{TRUE} (default) then ignore cases where all values in the same cells across rasters from which interpolations are made are \code{NA} (i.e., do not throw an error). If \code{FALSE}, then throw an error when this occurs.}
+\item{na.rm}{Logical, if TRUE (default) then ignore cases where all values in the same cells across rasters from which interpolations are made are NA (i.e., do not throw an error). If FALSE, then throw an error when this occurs.}
 
-\item{verbose}{Logical. If \code{TRUE} (default), display progress.}
+\item{verbose}{Logical. If TRUE (default), display progress.}
 
-\item{...}{Other arguments passed to \code{approx} or \code{spline} (\emph{do not} include any of these arguments: \code{x}, \code{y}, or \code{xout}), or to \code{\link{glm}}, \code{\link[mgcv]{gam}}, or \code{\link{smooth.spline}}.}
+\item{...}{Other arguments passed to approx or spline (\emph{do not} include any of these arguments: x, y, or xout), or to \code{\link[=glm]{glm()}}, \code{\link[mgcv:gam]{mgcv::gam()}}, or \code{\link[=smooth.spline]{smooth.spline()}}.}
 }
 \value{
-A \code{SpatRaster} "stack" with one layer per element in \code{interpTo}.
+A SpatRaster "stack" with one layer per element in interpTo.
 }
 \description{
 This function returns a series of rasters interpolated from another series of rasters. For example, the input might represent rasters of a process measured at times t, t + 1, and t + 4. The rasters at t + 2 and t + 3 could be interpolated based on the values in the other rasters. Note that this function can take a lot of time and memory, even for relatively small rasters.
@@ -117,5 +117,5 @@ legend=c('linear', 'spline', 'GAM', 'NS', 'polynomial', 'B-spline',
 
 }
 \seealso{
-\code{\link[terra]{approximate}}, \code{\link[stats]{approxfun}}, \code{\link[stats]{splinefun}}, \code{\link{trainNS}}, \code{\link{glm}}, , \code{\link[splines]{bs}}, \code{\link[stats]{smooth.spline}}.
+\code{\link[terra:approximate]{terra::approximate()}}, \code{\link[stats:approxfun]{stats::approxfun()}}, \code{\link[stats:splinefun]{stats::splinefun()}}, \code{\link[=trainNS]{trainNS()}}, \code{\link[=glm]{glm()}}, , \code{\link[splines:bs]{splines::bs()}}, \code{\link[stats:smooth.spline]{stats::smooth.spline()}}.
 }

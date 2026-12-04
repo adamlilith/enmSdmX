@@ -1,13 +1,13 @@
 # enmSdmX
 <!-- badges: start -->
 
-![R](https://img.shields.io/badge/r-%23276DC3.svg?style=for-the-badge&logo=r&logoColor=white) [![Project Status: Active – The project has reached a stable, usable state and is being actively developed.](https://www.repostatus.org/badges/latest/active.svg)](https://www.repostatus.org/#active) [![cran version](https://www.r-pkg.org/badges/version/enmSdmX)](https://cran.r-project.org/package=enmSdmX) [![R-CMD-check](https://github.com/adamlilith/fasterRaster/actions/workflows/R-CMD-check.yaml/badge.svg)](https://github.com/adamlilith/fasterRaster/actions/workflows/R-CMD-check.yaml)
+![R](https://img.shields.io/badge/r-%23276DC3.svg?style=for-the-badge&logo=r&logoColor=white) [![Project Status: Active – The project has reached a stable, usable state and is being actively developed.](https://www.repostatus.org/badges/latest/active.svg)](https://www.repostatus.org/#active) [![cran version](https://www.r-pkg.org/badges/version/enmSdmX)](https://cran.r-project.org/package=enmSdmX) [![R-CMD-check](https://github.com/adamlilith/enmSdmX/actions/workflows/r-cmd-check.yaml/badge.svg)](https://github.com/adamlilith/enmSdmX/actions/workflows/r-cmd-check.yaml) [![pkgdown](https://github.com/adamlilith/enmSdmX/actions/workflows/pkgdown.yaml/badge.svg)](https://github.com/adamlilith/enmSdmX/actions/workflows/pkgdown.yaml)
 
 <!-- badges: end -->
 
 <strong>Tools for modeling niches and distributions of species </strong>
 
-<img align="right" src="enmSdmX.png" height="223"/>
+<a href="https://adamlilith.github.io/fasterRaster/index.html"><img align="right" src="man/figures/logo.png" height="223" alt="enmSdmX logo"/></a>
 
 `enmSdmX` is a set of tools in <b>R</b> for implementing species distribution models (SDMs) and ecological niche models (ENMs), including: bias correction, spatial cross-validation, model evaluation, raster interpolation, biotic velocity (speed and direction of movement of a "mass" represented by a raster), and tools for using spatially imprecise records. The heart of the package is a set of "training" functions which automatically optimize model complexity based number of available occurrences. These algorithms include MaxEnt, MaxNet, boosted regression trees/gradient boosting machines (BRT), generalized additive models (GAM), generalized linear models (GLM),	natural splines (NS), and random forests (RF). To enhance interoperability with other packages, the package does not create any new classes. The package works with PROJ6 geodetic objects and coordinate reference systems.
 
@@ -25,73 +25,74 @@ You may need to install the `remotes` package first.
 # Functions #
 
 ### Using spatially imprecise records
-* `coordImprecision`: Coordinate imprecision
-* `nearestGeogPoints`: Minimum convex polygon from a set of spatial polygons and/or points ("nearest geographic point" method)
-* `nearestEnvPoints`:  Extract "most conservative" environments from points and/or polygons ("nearest environmental point" method)
+* `coordImprecision()`: Coordinate imprecision
+* `nearestGeogPoints()`: Minimum convex polygon from a set of spatial polygons and/or points ("nearest geographic point" method)
+* `nearestEnvPoints()`:  Extract "most conservative" environments from points and/or polygons ("nearest environmental point" method)
 
 ### Data preparation ###
-* `elimCellDuplicates`: Eliminate duplicate points in each cell of a raster
-* `geoFold`: Assign geographically-distinct k-folds
-* `geoFoldContrast`: Assign geographically-distinct k-folds to background or contrast sites
+* `elimCellDuplicates()`: Eliminate duplicate points in each cell of a raster
+* `geoFold()`: Assign geographically-distinct k-folds
+* `geoFoldBalance()`: Assign geographically-distinct k-folds of equal size
+* `geoFoldContrast()`: Assign geographically-distinct k-folds to background or contrast sites
 
 ### Bias correction
-* `geoThin`: Thin geographic points deterministically or randomly
-* `weightByDist`: Proximity-based weighting for occurrences for correcting spatial bias
+* `geoThin()`: Thin geographic points deterministically or randomly
+* `weightByDist()`: Proximity-based weighting for occurrences for correcting spatial bias
 
 ### Model training ###
-* `trainByCrossValid` and `summaryByCrossValid`: Calibrate a distribution/niche model using cross-validation
-* `trainBRT`: Boosted regression trees (BRTs)
-* `trainESM`: Ensembles of small models (ESMs)
-* `trainGAM`: Generalized additive models (GAMs)
-* `trainGLM`: Generalized linear models (GLMs)
-* `trainMaxEnt`: MaxEnt models
-* `trainMaxNet`: MaxNet models
-* `trainNS`: Natural splines (NSs)
-* `trainRF`: Random forests (RFs)  
+* `trainByCrossValid` and `summaryByCrossValid()`: Calibrate a distribution/niche model using cross-validation
+* `trainBRT()`: Boosted regression trees (BRTs)
+* `trainESM()`: Ensembles of small models (ESMs)
+* `trainGAM()`: Generalized additive models (GAMs)
+* `trainGLM()`: Generalized linear models (GLMs)
+* `trainMaxEnt()`: MaxEnt models
+* `trainMaxNet()`: MaxNet models
+* `trainNS()`: Natural splines (NSs)
+* `trainRF()`: Random forests (RFs)  
 
 ### Model prediction ###
-* `predictEnmSdm`: Predict most model types using default settings; parallelized
-* `predictMaxEnt`: Predict MaxEnt model
-* `predictMaxNet`: Predict MaxNet model
+* `predictEnmSdm()`: Predict most model types using default settings; parallelized
+* `predictMaxEnt()`: Predict MaxEnt model
+* `predictMaxNet()`: Predict MaxNet model
 
 ### Model evaluation ###
-* `evalAUC`: AUC (with/out site weights)
-* `evalMultiAUC`: Multivariate version of AUC (with/out site weight)
-* `evalContBoyce`: Continuous Boyce Index (with/out site weights)
-* `evalThreshold`: Thresholds to convert continuous predictions to binary predictions (with/out site weights)
-* `evalThresholdStats`: Model accuracy based on thresholded predictions (with/out site weights)
-* `evalTjursR2`: Tjur's R2 (with/out site weights)
-* `evalTSS`: True Skill Statistic (TSS) (with/out site weights)
-* `modelSize`: Number of response values in a model object
+* `evalAUC()`: AUC (with/out site weights)
+* `evalMultiAUC()`: Multivariate version of AUC (with/out site weight)
+* `evalContBoyce()`: Continuous Boyce Index (with/out site weights)
+* `evalThreshold()`: Thresholds to convert continuous predictions to binary predictions (with/out site weights)
+* `evalThresholdStats()`: Model accuracy based on thresholded predictions (with/out site weights)
+* `evalTjursR2()`: Tjur's R2 (with/out site weights)
+* `evalTSS()`: True Skill Statistic (TSS) (with/out site weights)
+* `modelSize()`: Number of response values in a model object
 
 ### Response curves and niche overlap ###
-* `compareResponse`: Compare different niche model responses along an environmental variable
-* `nicheOverlapMetrics`: Niche overlap metrics
-* `responseCurves`: Plot response curves for one or more models
+* `compareResponse()`: Compare different niche model responses along an environmental variable
+* `nicheOverlapMetrics()`: Niche overlap metrics
+* `responseCurves()`: Plot response curves for one or more models
 
 ### Functions for rasters ###
-* `bioticVelocity`: Velocity of a "mass" across a time series of rasters
-* `getValueByCell` and `setValueByCell`: Retrieve or get raster values(s) by cell number
-* `globalx`: "Friendly" wrapper for terra::global() for calculatig raster statistics
-* `interpolateRasts`: Interpolate a stack of rasters
-* `longLatRasts`: Generate rasters with values of longitude/latitude for cell values
+* `bioticVelocity()`: Velocity of a "mass" across a time series of rasters
+* `getValueByCell` and `setValueByCell()`: Retrieve or get raster values(s) by cell number
+* `globalx()`: "Friendly" wrapper for terra::global() for calculating raster statistics
+* `interpolateRasts()`: Interpolate a stack of rasters
+* `longLatRasts()`: Generate rasters with values of longitude/latitude for cell values
 * `sampleRast` : Sample raster with/out replacement
-* `squareCellRast`: Create a raster with square cells from an object with an extent
+* `squareCellRast()`: Create a raster with square cells from an object with an extent
 
 ### Coordinate reference systems ###
-* `crss`: Coordinate reference systems and their nicknames
-* `customAlbers`: Create a custom Albers conic equal-area projection
-* `customLambert`: Create a custom Lambert azimuthal equal-area projection
-* `customVNS`: Create a custom vertical near-side projection
-* `getCRS`: Return a WKT2 (well-known text) string using a nickname
+* `crss()`: Coordinate reference systems and their nicknames
+* `customAlbers()`: Create a custom Albers conic equal-area projection
+* `customLambert()`: Create a custom Lambert azimuthal equal-area projection
+* `customVNS()`: Create a custom vertical near-side projection
+* `getCRS()`: Return a WKT2 (well-known text) string using a nickname
 
 ### Geographic utility functions ###
-* `countPoints`: Number of points in a "spatial points" object
-* `decimalToDms`: Convert decimal coordinate to degrees-minutes-seconds
-* `dmsToDecimal`: Convert degrees-minutes-seconds coordinate to decimal
-* `extentToVect`: Convert extent to a spatial polygon
-* `plotExtent`: Create a spatial polygon the same size as a plot region
-* `spatVectorToSpatial`: Convert SpatVector object to a Spatial* object
+* `countPoints()`: Number of points in a "spatial points" object
+* `decimalToDms()`: Convert decimal coordinate to degrees-minutes-seconds
+* `dmsToDecimal()`: Convert degrees-minutes-seconds coordinate to decimal
+* `extentToVect()`: Convert extent to a spatial polygon
+* `plotExtent()`: Create a spatial polygon the same size as a plot region
+* `spatVectorToSpatial()`: Convert SpatVector object to a Spatial* object
 
 ### Data
 * `lemurs`: Lemur occurrences

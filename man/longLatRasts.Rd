@@ -7,21 +7,21 @@
 longLatRasts(x, m = TRUE, filePath = NULL, ...)
 }
 \arguments{
-\item{x}{\code{SpatRaster} object. The output will have the same resolution, extent, and coordinate projection system as \code{x}.}
+\item{x}{SpatRaster object. The output will have the same resolution, extent, and coordinate projection system as x.}
 
 \item{m}{Any of:
 \itemize{
-    \item \code{TRUE} (default): Calculate longitude and latitude only for cells that are not \code{NA}.
-    \item \code{FALSE}: Calculate longitude and latitude for all cells.
-    \item A \code{SpatRaster} object: Force any cells that are \code{NA} in this raster to also be \code{NA} in the output.
+\item TRUE (default): Calculate longitude and latitude only for cells that are not NA.
+\item FALSE: Calculate longitude and latitude for all cells.
+\item A SpatRaster object: Force any cells that are NA in this raster to also be NA in the output.
 }}
 
-\item{filePath}{String or \code{NULL}. If a string, then this is the path (not including file name) to which to write the raster stack with longitude/latitude rasters. If \code{NULL} then no file is written.}
+\item{filePath}{String or NULL. If a string, then this is the path (not including file name) to which to write the raster stack with longitude/latitude rasters. If NULL then no file is written.}
 
-\item{...}{Arguments to pass to \code{writeRaster} (if \code{filePath} is not \code{NULL}).}
+\item{...}{Arguments to pass to writeRaster (if filePath is not NULL).}
 }
 \value{
-Object of class \code{SpatRaster}.
+Object of class SpatRaster.
 }
 \description{
 This function generates a raster stack with two rasters, one with cell values equal to the cell's longitude and the other with cell values equal to the cell's latitude.

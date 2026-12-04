@@ -5,7 +5,7 @@
 \alias{madClim2030}
 \title{Future climate rasters for Madagascar}
 \format{
-An object of class \code{'SpatRaster'}.
+An object of class 'SpatRaster'.
 }
 \source{
 \href{https://worldclim.org}{WorldClim}

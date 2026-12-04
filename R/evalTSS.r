@@ -3,16 +3,16 @@
 #' This function calculates the True Skill Statistic (TSS).
 #' @param pres Numeric vector. Predicted values at test presences
 #' @param contrast Numeric vector. Predicted values at background/absence sites.
-#' @param presWeight Numeric vector same length as \code{pres}. Relative weights of presence sites. The default is to assign each presence a weight of 1.
-#' @param contrastWeight Numeric vector same length as \code{contrast}. Relative weights of background sites. The default is to assign each presence a weight of 1.
+#' @param presWeight Numeric vector same length as pres. Relative weights of presence sites. The default is to assign each presence a weight of 1.
+#' @param contrastWeight Numeric vector same length as contrast. Relative weights of background sites. The default is to assign each presence a weight of 1.
 #' @param thresholds Numeric vector. Thresholds at which to calculate the sum of sensitivity and specificity. The default evaluates all values from 0 to 1 in steps of 0.01.
-#' @param na.rm Logical. If \code{TRUE} then remove any presences and associated weights and background predictions and associated weights with \code{NA}s.
+#' @param na.rm Logical. If TRUE then remove any presences and associated weights and background predictions and associated weights with NAs.
 #' @param ... Other arguments (unused).
 #' @return Numeric value.
 #' @details This function calculates the maximum value of the True Skill Statistic (i.e., across all thresholds, the values that maximizes sensitivity plus specificity).
-#' @references  See Allouche, O., Tsoar, A., and Kadmon, R. 2006. Assessing the accuracy of species distribution models: Prevalence, kappa and the true skill statistic (TSS). \emph{Journal of Applied Ecology} 43:1223-1232. \doi{10.1111/j.1365-2664.2006.01214.x}
+#' @references  See Allouche, O., Tsoar, A., and Kadmon, R. 2006. Assessing the accuracy of species distribution models: Prevalence, kappa and the true skill statistic (TSS). *Journal of Applied Ecology* 43:1223-1232. \doi{10.1111/j.1365-2664.2006.01214.x}
 #'
-#' @seealso \code{\link[predicts]{pa_evaluate}}, \code{\link{evalAUC}}, \code{\link{evalMultiAUC}}, \code{\link{evalContBoyce}}, \code{\link{evalThreshold}}, \code{\link{evalThresholdStats}}, \code{\link{evalTjursR2}}
+#' @seealso [predicts::pa_evaluate()], [evalAUC()], [evalMultiAUC()], [evalContBoyce()], [evalThreshold()], [evalThresholdStats()], [evalTjursR2()]
 #'
 #' @examples
 #' set.seed(123)

@@ -4,26 +4,24 @@
 #' @param thresholds Numeric or numeric vector. Threshold(s) at which to calculate sensitivity and specificity.
 #' @param pres Numeric vector. Predicted values at test presences
 #' @param contrast Numeric vector. Predicted values at background/absence sites.
-#' @param presWeight Numeric vector same length as \code{pres}. Relative weights of presence sites. The default is to assign each presence a weight of 1.
-#' @param contrastWeight Numeric vector same length as \code{contrast}. Relative weights of background sites. The default is to assign each presence a weight of 1.
-#' @param delta Positive numeric >0 in the range [0, 1] and usually very small. This value is used only if calculating the SEDI threshold when any true positive rate or false negative rate is 0 or the false negative rate is 1. Since SEDI uses log(x) and log(1 - x), values of 0 and 1 will produce \code{NA}s. To obviate this, a small amount can be added to rates that equal 0 and subtracted from rates that equal 1.
-#' @param na.rm Logical. If \code{TRUE} then remove any presences and associated weights and background predictions and associated weights with \code{NA}s.
-#' @param bg Same as \code{contrast}. Included for backwards compatibility. Ignored if \code{contrast} is not \code{NULL}.
-#' @param bgWeight Same as \code{contrastWeight}. Included for backwards compatibility. Ignored if \code{contrastWeight} is not \code{NULL}.
+#' @param presWeight Numeric vector same length as pres. Relative weights of presence sites. The default is to assign each presence a weight of 1.
+#' @param contrastWeight Numeric vector same length as contrast. Relative weights of background sites. The default is to assign each presence a weight of 1.
+#' @param delta Positive numeric >0 in the range `[0, 1]` and usually very small. This value is used only if calculating the SEDI threshold when any true positive rate or false negative rate is 0 or the false negative rate is 1. Since SEDI uses log(x) and log(1 - x), values of 0 and 1 will produce NAs. To obviate this, a small amount can be added to rates that equal 0 and subtracted from rates that equal 1.
+#' @param na.rm Logical. If TRUE then remove any presences and associated weights and background predictions and associated weights with NAs.
+#' @param bg Same as contrast. Included for backwards compatibility. Ignored if contrast is not NULL.
+#' @param bgWeight Same as contrastWeight. Included for backwards compatibility. Ignored if contrastWeight is not NULL.
 #' @param ... Other arguments (unused).
-#' @return 8-column matrix with the following named columns. \emph{a} = weight of presences >= threshold, \emph{b} = weight of backgrounds >= threshold, \emph{c} = weight of presences < threshold, \emph{d} = weight of backgrounds < threshold, and \emph{N} = sum of presence and background weights.
-#' \itemize{
-#' 		\item \code{'threshold'}: Threshold
-#' 		\item \code{'sensitivity'}: Sensitivity (\emph{a} / (\emph{a} + \emph{c}))
-#' 		\item \code{'specificity'}: Specificity (\emph{d} / (\emph{d} + \emph{b}))
-#' 		\item \code{'ccr'}: Correct classification rate ((\emph{a} + \emph{d}) / \emph{N})
-#' 		\item \code{'ppp'}: Positive predictive power (\emph{a} / (\emph{a} + \emph{b}))
-#' 		\item \code{'npp'}: Negative predictive power (\emph{d} / (\emph{c} + \emph{d}))
-#' 		\item \code{'mr'}: Misclassification rate ((\emph{b} + \emph{c}) / \emph{N})
-#' }
-#' Fielding, A.H. and J.F. Bell. 1997. A review of methods for the assessment of prediction errors in conservation presence/absence models. \emph{Environmental Conservation} 24:38-49. \doi{10.1017/S0376892997000088}
+#' @return 8-column matrix with the following named columns. *a* = weight of presences >= threshold, *b* = weight of backgrounds >= threshold, *c* = weight of presences < threshold, *d* = weight of backgrounds < threshold, and *N* = sum of presence and background weights.
+#' * 'threshold': Threshold
+#' * 'sensitivity': Sensitivity (*a* / (*a* + *c*))
+#' * 'specificity': Specificity (*d* / (*d* + *b*))
+#' * 'ccr': Correct classification rate ((*a* + *d*) / *N*)
+#' * 'ppp': Positive predictive power (*a* / (*a* + *b*))
+#' * 'npp': Negative predictive power (*d* / (*c* + *d*))
+#' * 'mr': Misclassification rate ((*b* + *c*) / *N*)
+#' Fielding, A.H. and J.F. Bell. 1997. A review of methods for the assessment of prediction errors in conservation presence/absence models. *Environmental Conservation* 24:38-49. \doi{10.1017/S0376892997000088}
 #'
-#' @seealso \code{\link[predicts]{threshold}}, \code{\link[predicts]{pa_evaluate}}, \code{\link{evalAUC}}, \code{\link{evalMultiAUC}}, \code{\link{evalContBoyce}}, \code{\link{evalThreshold}}, \code{\link{evalTjursR2}}, \code{\link{evalTSS}}
+#' @seealso [predicts::threshold()], [predicts::pa_evaluate()], [evalAUC()], [evalMultiAUC()], [evalContBoyce()], [evalThreshold()], [evalTjursR2()], [evalTSS()]
 #'
 #' @examples
 #' set.seed(123)

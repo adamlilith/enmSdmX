@@ -1,36 +1,32 @@
 #' Calibrate an ensemble of small models
 #'
-#' This function calibrates a set of "ensembles of small models" (ESM), which are designed for modeling species with few occurrence records. In the original formulation, each model has two covariates interacting additively. Models are calibrated using all possible combinations of covariates. By default, this function does the same, but can also include univariate models, models with two covariates plus their interaction term, and models with quadratic and corresponding linear terms. This function will \emph{only} train generalized linear models. Extending the types of algorithms is planned!
+#' This function calibrates a set of "ensembles of small models" (ESM), which are designed for modeling species with few occurrence records. In the original formulation, each model has two covariates interacting additively. Models are calibrated using all possible combinations of covariates. By default, this function does the same, but can also include univariate models, models with two covariates plus their interaction term, and models with quadratic and corresponding linear terms. This function will *only* train generalized linear models. Extending the types of algorithms is planned!
 #'
 #' @param data Data frame or matrix. Response variable and environmental predictors (and no other fields) for presences and non-presence sites.
-#' @param resp Character or integer. Name or column index of response variable. Default is to use the first column in \code{data}.
-#' @param preds Character vector or integer vector. Names of columns or column indices of predictors. Default is to use the second and subsequent columns in \code{data} as predictors.
-#' @param scale Either \code{NA} (default), or \code{TRUE} or \code{FALSE}. If \code{TRUE}, the predictors will be centered and scaled by dividing by subtracting their means then dividing by their standard deviations. The means and standard deviations will be returned in the model object under an element named "\code{scales}". For example, if you do something like \code{model <- trainGLM(data, scale=TRUE)}, then you can get the means and standard deviations using \code{model$scales$mean} and \code{model$scales$sd}. If \code{FALSE}, no scaling is done. If \code{NA} (default), then the function will check to see if non-factor predictors have means ~0 and standard deviations ~1. If not, then a warning will be printed, but the function will continue to do its operations.
-#' @param univariate,quadratic,interaction \code{TRUE} or \code{FALSE}: Whether or not to include univariate models, quadratic models, and/or models with 2-way interactions (default is \code{FALSE}).
-#' @param interceptOnly If \code{TRUE}, include an intercept-only model (default is \code{FALSE}).
-#' @param method Character: Name of function used to solve the GLM. For "normal" GLMs, this can be \code{'glm.fit'} (default), \code{'brglmFit'} (from the \pkg{brglm2} package), or another function.
+#' @param resp Character or integer. Name or column index of response variable. Default is to use the first column in data.
+#' @param preds Character vector or integer vector. Names of columns or column indices of predictors. Default is to use the second and subsequent columns in data as predictors.
+#' @param scale Either NA (default), or TRUE or FALSE. If TRUE, the predictors will be centered and scaled by dividing by subtracting their means then dividing by their standard deviations. The means and standard deviations will be returned in the model object under an element named "scales". For example, if you do something like model <- trainGLM(data, scale=TRUE), then you can get the means and standard deviations using model$scales$mean and model$scales$sd. If FALSE, no scaling is done. If NA (default), then the function will check to see if non-factor predictors have means ~0 and standard deviations ~1. If not, then a warning will be printed, but the function will continue to do its operations.
+#' @param univariate,quadratic,interaction TRUE or FALSE: Whether or not to include univariate models, quadratic models, and/or models with 2-way interactions (default is FALSE).
+#' @param interceptOnly If TRUE, include an intercept-only model (default is FALSE).
+#' @param method Character: Name of function used to solve the GLM. For "normal" GLMs, this can be 'glm.fit' (default), 'brglmFit' (from the **brglm2** package), or another function.
 #' @param w Weights. Any of:
-#' \itemize{
-#'	\item \code{TRUE}: Causes the total weight of presences to equal the total weight of absences (if \code{family='binomial'})
-#' 	\item \code{FALSE}: Each datum is assigned a weight of 1.
-#'  \item A numeric vector of weights, one per row in \code{data}.
-#' 	\item The name of the column in \code{data} that contains site weights.
-#' }
-#' @param family Character or function. Name of family for data error structure (see \code{\link[stats]{family}}). Default is to use the 'binomial' family.
-#' @param ... Arguments to pass to \code{\link[stats]{glm}}
-#' @param verbose Logical. If \code{TRUE} then display progress.
+#' * TRUE: Causes the total weight of presences to equal the total weight of absences (if family='binomial')
+#' * FALSE: Each datum is assigned a weight of 1.
+#' * A numeric vector of weights, one per row in data.
+#' * The name of the column in data that contains site weights.
+#' @param family Character or function. Name of family for data error structure (see [stats::family()]). Default is to use the 'binomial' family.
+#' @param ... Arguments to pass to [stats::glm()]
+#' @param verbose Logical. If TRUE then display progress.
 #'
 #' @return A list object with several named elements:
-#' \itemize{
-#' 	 \item \code{models}: A list with each ESM model.
-#' 	 \item \code{tuning}: A \code{data.frame} with one row per model, in the order as they appear in \code{$models}.
-#' }
+#' * models: A list with each ESM model.
+#' * tuning: A data.frame with one row per model, in the order as they appear in $models.
 #'
 #' @references
-#' Breiner, F.T., Guisan, A., Bergamini, A., and Nobis, M.P.  2015.  Overcoming limitations of modeling rare species by using ensembles of small models.  \emph{Methods in Ecology and Evolution} 6:1210-1218.. \doi{10.1111/2041-210X.12403}
-#' Lomba, A., L. Pellissier, C. Randin, J. Vicente, J. Horondo, and A. Guisan.  2010.  Overcoming the rare species modeling complex: A novel hierarchical framework applied to an Iberian endemic plant. \emph{Biological Conservation} 143:2647-2657. \doi{10.1016/j.biocon.2010.07.007}
+#' Breiner, F.T., Guisan, A., Bergamini, A., and Nobis, M.P.  2015.  Overcoming limitations of modeling rare species by using ensembles of small models.  *Methods in Ecology and Evolution* 6:1210-1218.. \doi{10.1111/2041-210X.12403}
+#' Lomba, A., L. Pellissier, C. Randin, J. Vicente, J. Horondo, and A. Guisan.  2010.  Overcoming the rare species modeling complex: A novel hierarchical framework applied to an Iberian endemic plant. *Biological Conservation* 143:2647-2657. \doi{10.1016/j.biocon.2010.07.007}
 #'
-#' @seealso \code{\link[enmSdmX]{trainBRT}}, \code{\link[enmSdmX]{trainGAM}}, \code{\link[enmSdmX]{trainGLM}}, \code{\link[enmSdmX]{trainMaxEnt}}, \code{\link[enmSdmX]{trainMaxNet}}, \code{\link[enmSdmX]{trainNS}}, \code{\link[enmSdmX]{trainRF}}, \code{\link[enmSdmX]{trainByCrossValid}}
+#' @seealso [enmSdmX::trainBRT()], [enmSdmX::trainGAM()], [enmSdmX::trainGLM()], [enmSdmX::trainMaxEnt()], [enmSdmX::trainMaxNet()], [enmSdmX::trainNS()], [enmSdmX::trainRF()], [enmSdmX::trainByCrossValid()]
 #'
 #' @example man/examples/trainESM_examples.r
 #' 

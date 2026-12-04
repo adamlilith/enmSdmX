@@ -7,32 +7,32 @@
 predictMaxNet(model, newdata, clamp = TRUE, type = "cloglog", ...)
 }
 \arguments{
-\item{model}{Object of class \code{maxnet}.}
+\item{model}{Object of class maxnet.}
 
-\item{newdata}{Object of class \code{data.frame} or \code{SpatRaster} (\pkg{terra} package).}
+\item{newdata}{Object of class data.frame or SpatRaster (\strong{terra} package).}
 
-\item{clamp}{If \code{TRUE} (default), predict outside the range of training data by 'clamping' values to the last value.}
+\item{clamp}{If TRUE (default), predict outside the range of training data by 'clamping' values to the last value.}
 
 \item{type}{One of:
 \itemize{
-    \item        \code{cloglog} (default): Predictions are on a complementary log-log scale.
-    \item        \code{logistic}: Predictions are on a logistic scale (and thus technically the same to several decimal places as predictions from MaxEnt <=3.3.3k, except for differences in default features).
-    \item        \code{link}: Predictions are on the scale of the predictors.
-    \item        \code{exponential}: Predictions are on an exponential ('raw') scale.
+\item cloglog (default): Predictions are on a complementary log-log scale.
+\item logistic: Predictions are on a logistic scale (and thus technically the same to several decimal places as predictions from MaxEnt <=3.3.3k, except for differences in default features).
+\item link: Predictions are on the scale of the predictors.
+\item exponential: Predictions are on an exponential ('raw') scale.
 }}
 
 \item{...}{Other arguments (unused).}
 }
 \value{
-Numeric vector or \code{SpatRaster}
+Numeric vector or SpatRaster
 }
 \description{
-This function is the same as the \code{predict} function in the \pkg{maxnet} package, except that:
+This function is the same as the predict function in the \strong{maxnet} package, except that:
 \itemize{
-	\item	If the input is a data frame, the output is a vector as output (not a single-column matrix);
-	\item	If the input is a \code{SpatRaster}, the output is a \code{SpatRaster};
-	\item	The default output is on the cloglog scale;
-	\item   The function can be explicitly called (versus doing, say, \code{maxnet:::predict.maxnet}, which does not work even when that would be really useful...).
+\item If the input is a data frame, the output is a vector as output (not a single-column matrix);
+\item If the input is a SpatRaster, the output is a SpatRaster;
+\item The default output is on the cloglog scale;
+\item The function can be explicitly called (versus doing, say, maxnet:::predict.maxnet, which does not work even when that would be really useful...).
 }
 }
 \examples{
@@ -217,5 +217,5 @@ print(responses)
 
 }
 \seealso{
-\code{\link[terra]{predict}} from the \pkg{terra} package, and \code{\link[maxnet]{maxnet}} (see the \code{predict} function therein)
+\code{\link[terra:predict]{terra::predict()}} from the \strong{terra} package, and \code{\link[maxnet:maxnet]{maxnet::maxnet()}} (see the predict function therein)
 }

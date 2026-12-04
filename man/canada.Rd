@@ -5,13 +5,13 @@
 \alias{canada}
 \title{Vector outline of Canada}
 \format{
-An object of class \code{'SpatVector'}.
+An object of class 'SpatVector'.
 }
 \source{
 \href{https://gadm.org/index.html}{Database of Global Administrative Areas (GADM)}
 }
 \description{
-This \code{SpatVector} represents the outline of Canada in WGS84 (unprojected) coordinates. This is the "low resolution" (less accurate) version from GADM.
+This SpatVector represents the outline of Canada in WGS84 (unprojected) coordinates. This is the "low resolution" (less accurate) version from GADM.
 }
 \examples{
 

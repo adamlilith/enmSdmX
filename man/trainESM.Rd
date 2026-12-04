@@ -23,37 +23,37 @@ trainESM(
 \arguments{
 \item{data}{Data frame or matrix. Response variable and environmental predictors (and no other fields) for presences and non-presence sites.}
 
-\item{resp}{Character or integer. Name or column index of response variable. Default is to use the first column in \code{data}.}
+\item{resp}{Character or integer. Name or column index of response variable. Default is to use the first column in data.}
 
-\item{preds}{Character vector or integer vector. Names of columns or column indices of predictors. Default is to use the second and subsequent columns in \code{data} as predictors.}
+\item{preds}{Character vector or integer vector. Names of columns or column indices of predictors. Default is to use the second and subsequent columns in data as predictors.}
 
-\item{univariate, quadratic, interaction}{\code{TRUE} or \code{FALSE}: Whether or not to include univariate models, quadratic models, and/or models with 2-way interactions (default is \code{FALSE}).}
+\item{univariate, quadratic, interaction}{TRUE or FALSE: Whether or not to include univariate models, quadratic models, and/or models with 2-way interactions (default is FALSE).}
 
-\item{interceptOnly}{If \code{TRUE}, include an intercept-only model (default is \code{FALSE}).}
+\item{interceptOnly}{If TRUE, include an intercept-only model (default is FALSE).}
 
-\item{method}{Character: Name of function used to solve the GLM. For "normal" GLMs, this can be \code{'glm.fit'} (default), \code{'brglmFit'} (from the \pkg{brglm2} package), or another function.}
+\item{method}{Character: Name of function used to solve the GLM. For "normal" GLMs, this can be 'glm.fit' (default), 'brglmFit' (from the \strong{brglm2} package), or another function.}
 
-\item{scale}{Either \code{NA} (default), or \code{TRUE} or \code{FALSE}. If \code{TRUE}, the predictors will be centered and scaled by dividing by subtracting their means then dividing by their standard deviations. The means and standard deviations will be returned in the model object under an element named "\code{scales}". For example, if you do something like \code{model <- trainGLM(data, scale=TRUE)}, then you can get the means and standard deviations using \code{model$scales$mean} and \code{model$scales$sd}. If \code{FALSE}, no scaling is done. If \code{NA} (default), then the function will check to see if non-factor predictors have means ~0 and standard deviations ~1. If not, then a warning will be printed, but the function will continue to do its operations.}
+\item{scale}{Either NA (default), or TRUE or FALSE. If TRUE, the predictors will be centered and scaled by dividing by subtracting their means then dividing by their standard deviations. The means and standard deviations will be returned in the model object under an element named "scales". For example, if you do something like model <- trainGLM(data, scale=TRUE), then you can get the means and standard deviations using model$scales$mean and model$scales$sd. If FALSE, no scaling is done. If NA (default), then the function will check to see if non-factor predictors have means ~0 and standard deviations ~1. If not, then a warning will be printed, but the function will continue to do its operations.}
 
 \item{w}{Weights. Any of:
 \itemize{
-\item \code{TRUE}: Causes the total weight of presences to equal the total weight of absences (if \code{family='binomial'})
-    \item \code{FALSE}: Each datum is assigned a weight of 1.
- \item A numeric vector of weights, one per row in \code{data}.
-    \item The name of the column in \code{data} that contains site weights.
+\item TRUE: Causes the total weight of presences to equal the total weight of absences (if family='binomial')
+\item FALSE: Each datum is assigned a weight of 1.
+\item A numeric vector of weights, one per row in data.
+\item The name of the column in data that contains site weights.
 }}
 
-\item{family}{Character or function. Name of family for data error structure (see \code{\link[stats]{family}}). Default is to use the 'binomial' family.}
+\item{family}{Character or function. Name of family for data error structure (see \code{\link[stats:family]{stats::family()}}). Default is to use the 'binomial' family.}
 
-\item{...}{Arguments to pass to \code{\link[stats]{glm}}}
+\item{...}{Arguments to pass to \code{\link[stats:glm]{stats::glm()}}}
 
-\item{verbose}{Logical. If \code{TRUE} then display progress.}
+\item{verbose}{Logical. If TRUE then display progress.}
 }
 \value{
 A list object with several named elements:
 \itemize{
-	 \item \code{models}: A list with each ESM model.
-	 \item \code{tuning}: A \code{data.frame} with one row per model, in the order as they appear in \code{$models}.
+\item models: A list with each ESM model.
+\item tuning: A data.frame with one row per model, in the order as they appear in $models.
 }
 }
 \description{
@@ -167,5 +167,5 @@ Breiner, F.T., Guisan, A., Bergamini, A., and Nobis, M.P.  2015.  Overcoming lim
 Lomba, A., L. Pellissier, C. Randin, J. Vicente, J. Horondo, and A. Guisan.  2010.  Overcoming the rare species modeling complex: A novel hierarchical framework applied to an Iberian endemic plant. \emph{Biological Conservation} 143:2647-2657. \doi{10.1016/j.biocon.2010.07.007}
 }
 \seealso{
-\code{\link[enmSdmX]{trainBRT}}, \code{\link[enmSdmX]{trainGAM}}, \code{\link[enmSdmX]{trainGLM}}, \code{\link[enmSdmX]{trainMaxEnt}}, \code{\link[enmSdmX]{trainMaxNet}}, \code{\link[enmSdmX]{trainNS}}, \code{\link[enmSdmX]{trainRF}}, \code{\link[enmSdmX]{trainByCrossValid}}
+\code{\link[=trainBRT]{trainBRT()}}, \code{\link[=trainGAM]{trainGAM()}}, \code{\link[=trainGLM]{trainGLM()}}, \code{\link[=trainMaxEnt]{trainMaxEnt()}}, \code{\link[=trainMaxNet]{trainMaxNet()}}, \code{\link[=trainNS]{trainNS()}}, \code{\link[=trainRF]{trainRF()}}, \code{\link[=trainByCrossValid]{trainByCrossValid()}}
 }

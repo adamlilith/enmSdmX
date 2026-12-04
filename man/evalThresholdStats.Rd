@@ -24,32 +24,32 @@ evalThresholdStats(
 
 \item{contrast}{Numeric vector. Predicted values at background/absence sites.}
 
-\item{presWeight}{Numeric vector same length as \code{pres}. Relative weights of presence sites. The default is to assign each presence a weight of 1.}
+\item{presWeight}{Numeric vector same length as pres. Relative weights of presence sites. The default is to assign each presence a weight of 1.}
 
-\item{contrastWeight}{Numeric vector same length as \code{contrast}. Relative weights of background sites. The default is to assign each presence a weight of 1.}
+\item{contrastWeight}{Numeric vector same length as contrast. Relative weights of background sites. The default is to assign each presence a weight of 1.}
 
-\item{delta}{Positive numeric >0 in the range [0, 1] and usually very small. This value is used only if calculating the SEDI threshold when any true positive rate or false negative rate is 0 or the false negative rate is 1. Since SEDI uses log(x) and log(1 - x), values of 0 and 1 will produce \code{NA}s. To obviate this, a small amount can be added to rates that equal 0 and subtracted from rates that equal 1.}
+\item{delta}{Positive numeric >0 in the range \verb{[0, 1]} and usually very small. This value is used only if calculating the SEDI threshold when any true positive rate or false negative rate is 0 or the false negative rate is 1. Since SEDI uses log(x) and log(1 - x), values of 0 and 1 will produce NAs. To obviate this, a small amount can be added to rates that equal 0 and subtracted from rates that equal 1.}
 
-\item{na.rm}{Logical. If \code{TRUE} then remove any presences and associated weights and background predictions and associated weights with \code{NA}s.}
+\item{na.rm}{Logical. If TRUE then remove any presences and associated weights and background predictions and associated weights with NAs.}
 
-\item{bg}{Same as \code{contrast}. Included for backwards compatibility. Ignored if \code{contrast} is not \code{NULL}.}
+\item{bg}{Same as contrast. Included for backwards compatibility. Ignored if contrast is not NULL.}
 
-\item{bgWeight}{Same as \code{contrastWeight}. Included for backwards compatibility. Ignored if \code{contrastWeight} is not \code{NULL}.}
+\item{bgWeight}{Same as contrastWeight. Included for backwards compatibility. Ignored if contrastWeight is not NULL.}
 
 \item{...}{Other arguments (unused).}
 }
 \value{
 8-column matrix with the following named columns. \emph{a} = weight of presences >= threshold, \emph{b} = weight of backgrounds >= threshold, \emph{c} = weight of presences < threshold, \emph{d} = weight of backgrounds < threshold, and \emph{N} = sum of presence and background weights.
 \itemize{
-		\item \code{'threshold'}: Threshold
-		\item \code{'sensitivity'}: Sensitivity (\emph{a} / (\emph{a} + \emph{c}))
-		\item \code{'specificity'}: Specificity (\emph{d} / (\emph{d} + \emph{b}))
-		\item \code{'ccr'}: Correct classification rate ((\emph{a} + \emph{d}) / \emph{N})
-		\item \code{'ppp'}: Positive predictive power (\emph{a} / (\emph{a} + \emph{b}))
-		\item \code{'npp'}: Negative predictive power (\emph{d} / (\emph{c} + \emph{d}))
-		\item \code{'mr'}: Misclassification rate ((\emph{b} + \emph{c}) / \emph{N})
-}
+\item 'threshold': Threshold
+\item 'sensitivity': Sensitivity (\emph{a} / (\emph{a} + \emph{c}))
+\item 'specificity': Specificity (\emph{d} / (\emph{d} + \emph{b}))
+\item 'ccr': Correct classification rate ((\emph{a} + \emph{d}) / \emph{N})
+\item 'ppp': Positive predictive power (\emph{a} / (\emph{a} + \emph{b}))
+\item 'npp': Negative predictive power (\emph{d} / (\emph{c} + \emph{d}))
+\item 'mr': Misclassification rate ((\emph{b} + \emph{c}) / \emph{N})
 Fielding, A.H. and J.F. Bell. 1997. A review of methods for the assessment of prediction errors in conservation presence/absence models. \emph{Environmental Conservation} 24:38-49. \doi{10.1017/S0376892997000088}
+}
 }
 \description{
 This function calculates a series of evaluation statistics based on a threshold or thresholds used to convert continuous predictions to binary predictions.
@@ -76,5 +76,5 @@ presWeight <- c(rep(0.1, 100), rep(1, 100))
 evalThresholdStats(thresholds, pres, contrast, presWeight=presWeight)
 }
 \seealso{
-\code{\link[predicts]{threshold}}, \code{\link[predicts]{pa_evaluate}}, \code{\link{evalAUC}}, \code{\link{evalMultiAUC}}, \code{\link{evalContBoyce}}, \code{\link{evalThreshold}}, \code{\link{evalTjursR2}}, \code{\link{evalTSS}}
+\code{\link[predicts:threshold]{predicts::threshold()}}, \code{\link[predicts:pa_evaluate]{predicts::pa_evaluate()}}, \code{\link[=evalAUC]{evalAUC()}}, \code{\link[=evalMultiAUC]{evalMultiAUC()}}, \code{\link[=evalContBoyce]{evalContBoyce()}}, \code{\link[=evalThreshold]{evalThreshold()}}, \code{\link[=evalTjursR2]{evalTjursR2()}}, \code{\link[=evalTSS]{evalTSS()}}
 }
