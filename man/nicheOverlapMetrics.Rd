@@ -20,25 +20,24 @@ nicheOverlapMetrics(
 
 \item{method}{Character vector, indicates type of metric to calculate:
 \itemize{
-
-\item \code{meanDiff}: Average difference
-\item \code{meanAbsDiff}: Average of absolute values of difference
-\item \code{rmsd}: Root-mean square deviation
-\item \code{d}: Schoener's \emph{D}
-\item \code{i}: Warren's \emph{I}
-\item \code{esp}: Godsoe's \emph{ESP}
-\item \code{cor}: Pearson correlation between \code{x1} and \code{x2} (will apply \code{logitAdj()} first unless logit=FALSE).
-\item \code{rankCor}: Spearman rank correlation.
+\item meanDiff: Average difference
+\item meanAbsDiff: Average of absolute values of difference
+\item rmsd: Root-mean square deviation
+\item d: Schoener's \emph{D}
+\item i: Warren's \emph{I}
+\item esp: Godsoe's \emph{ESP}
+\item cor: Pearson correlation between x1 and x2 (will apply logitAdj() first unless logit=FALSE).
+\item rankCor: Spearman rank correlation.
 }}
 
-\item{w}{Numeric vector. Weights of predictions in \code{x1} and \code{x2}.}
+\item{w}{Numeric vector. Weights of predictions in x1 and x2.}
 
-\item{na.rm}{Logical.  If T\code{TRUE} then remove elements in \code{x1} and \code{2} that are \code{NA} in \emph{either} \code{x1} or \code{x2}.}
+\item{na.rm}{Logical.  If TTRUE then remove elements in x1 and 2 that are NA in \emph{either} x1 or x2.}
 
 \item{...}{Other arguments (not used).}
 }
 \value{
-List object with one element per value specified by the argument in \code{method}.
+List object with one element per value specified by the argument in method.
 }
 \description{
 This function calculates several metrics of niche overlap based on predictions for two species (or for the same species but different models) at the same sites.
@@ -58,5 +57,5 @@ Warren, D.L., Glor, R.E., and Turelli, M.  2008.  Erratum.  \emph{Evolution} 62:
 Godsoe, W. 2014. Inferring the similarity of species distributions using Species' Distribution Models.  \emph{Ecography} 37:130-136. \doi{10.1111/j.1600-0587.2013.00403.x}
 }
 \seealso{
-\code{\link[enmSdmX]{compareResponse}}
+\code{\link[=compareResponse]{compareResponse()}}
 }

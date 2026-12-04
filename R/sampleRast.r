@@ -2,16 +2,16 @@
 #'
 #' This function returns coordinates randomly located on a raster where cells can be sampled with replacement (if desired) and where the probability of selection is proportionate to the cell value, cell area, or the product of cell value times cell area.
 #'
-#' @param x \code{SpatRaster} object.
+#' @param x SpatRaster object.
 #'
 #' @param n Positive integer. Number of points to draw.
-#' @param adjArea If \code{TRUE} (default) then adjust probabilities so sampling accounts for cell area.
-#' @param replace If \code{TRUE} (default) then sample with replacement.
-#' @param prob If \code{TRUE} (default) then sample cells with probabilities proportional to cell values. If \code{adjArea} is also \code{TRUE} then probabilities are drawn proportional to the product of cell area * the value of the cell.
+#' @param adjArea If TRUE (default) then adjust probabilities so sampling accounts for cell area.
+#' @param replace If TRUE (default) then sample with replacement.
+#' @param prob If TRUE (default) then sample cells with probabilities proportional to cell values. If adjArea is also TRUE then probabilities are drawn proportional to the product of cell area * the value of the cell.
 #'
 #' @return 2-column matrix with longitude and latitude of random points.
 #'
-#' @seealso \code{\link[terra]{spatSample}}
+#' @seealso [terra::spatSample()]
 #'
 #' @examples
 #'

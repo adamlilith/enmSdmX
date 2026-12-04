@@ -13,105 +13,106 @@ Create an issue on \href{https://github.com/adamlilith/enmSdmX/issues}{GitHub}.
 }
 \section{Using imprecisely-georeferenced occurrences}{
 
-		\code{\link{coordImprecision}}: Coordinate imprecision \cr
-		\code{\link{nearestEnvPoints}}: Extract "most conservative" environments from points and/or polygons \cr
-		\code{\link{nearestGeogPoints}}: Create a minimum convex polygon from a set of spatial polygons and/or points \cr
+\code{\link[=coordImprecision]{coordImprecision()}}: Coordinate imprecision \cr
+\code{\link[=nearestEnvPoints]{nearestEnvPoints()}}: Extract "most conservative" environments from points and/or polygons \cr
+\code{\link[=nearestGeogPoints]{nearestGeogPoints()}}: Create a minimum convex polygon from a set of spatial polygons and/or points \cr
 }
 
 \section{Data preparation}{
 
-		\code{\link{geoFold}}: Assign geographically-distinct k-folds \cr
-		\code{\link{geoFoldContrast}}: Assign geographically-distinct k-folds to background or absence sites\cr
-		\code{\link{elimCellDuplicates}}: Eliminate duplicate points in each cell of a raster \cr
+\code{\link[=geoFold]{geoFold()}}: Assign geographically-distinct k-folds \cr
+\code{\link[=geoFoldBalanced]{geoFoldBalanced()}}: Assign geographically-distinct equal-size k-folds \cr
+\code{\link[=geoFoldContrast]{geoFoldContrast()}}: Assign geographically-distinct k-folds to background or absence sites\cr
+\code{\link[=elimCellDuplicates]{elimCellDuplicates()}}: Eliminate duplicate points in each cell of a raster \cr
 }
 
 \section{Bias correction}{
 
-	\code{\link{geoThin}}: Thin geographic points deterministically or randomly \cr
-	\code{\link{weightByDist}}: Proximity-based weighting for occurrences (points) to correct for spatial bias \cr
+\code{\link[=geoThin]{geoThin()}}: Thin geographic points deterministically or randomly \cr
+\code{\link[=weightByDist]{weightByDist()}}: Proximity-based weighting for occurrences (points) to correct for spatial bias \cr
 }
 
 \section{Model calibration}{
 
-		\code{\link{trainByCrossValid}}: and \code{\link{summaryByCrossValid}}: Implement a \code{trainXYZ} function across calibration folds (which are distinct from evaluation folds). \cr
-		\code{\link{trainBRT}}: Boosted regression trees (BRTs) \cr
-		\code{\link{trainESM}}: Ensembles of small models (ESMs) \cr
-		\code{\link{trainGLM}}: Generalized linear models (GLMs) \cr
-		\code{\link{trainGLM}}: Generalized linear models (GLMs) \cr
-		\code{\link{trainMaxEnt}}: MaxEnt models \cr
-	\code{\link{trainMaxNet}}: MaxNet models
-		\code{\link{trainNS}}: Natural spline (NS) models \cr
-		\code{\link{trainRF}}: Random forest (RF) models \cr
+\code{\link[=trainByCrossValid]{trainByCrossValid()}}: and \code{\link[=summaryByCrossValid]{summaryByCrossValid()}}: Implement a trainXYZ function across calibration folds (which are distinct from evaluation folds). \cr
+\code{\link[=trainBRT]{trainBRT()}}: Boosted regression trees (BRTs) \cr
+\code{\link[=trainESM]{trainESM()}}: Ensembles of small models (ESMs) \cr
+\code{\link[=trainGLM]{trainGLM()}}: Generalized linear models (GLMs) \cr
+\code{\link[=trainGLM]{trainGLM()}}: Generalized linear models (GLMs) \cr
+\code{\link[=trainMaxEnt]{trainMaxEnt()}}: MaxEnt models \cr
+\code{\link[=trainMaxNet]{trainMaxNet()}}: MaxNet models
+\code{\link[=trainNS]{trainNS()}}: Natural spline (NS) models \cr
+\code{\link[=trainRF]{trainRF()}}: Random forest (RF) models \cr
 }
 
 \section{Model prediction}{
 
-		\code{\link{predictEnmSdm}}: Predict most model types using default settings \cr
-		\code{\link{predictMaxEnt}}: Predict MaxEnt model \cr
-		\code{\link{predictMaxNet}}: Predict MaxNet model \cr
+\code{\link[=predictEnmSdm]{predictEnmSdm()}}: Predict most model types using default settings \cr
+\code{\link[=predictMaxEnt]{predictMaxEnt()}}: Predict MaxEnt model \cr
+\code{\link[=predictMaxNet]{predictMaxNet()}}: Predict MaxNet model \cr
 }
 
 \section{Model evaluation}{
 
-		\code{\link{evalAUC}}: AUC (with/out site weights) \cr
-		\code{\link{evalMultiAUC}}: Multivariate version of AUC (with/out site weight) \cr
-		\code{\link{evalContBoyce}}: Continuous Boyce Index (with/out site weights) \cr
-		\code{\link{evalThreshold}}: Thresholds to convert continuous predictions to binary predictions (with/out site weights) \cr
-		\code{\link{evalThresholdStats}}: Model performance statistics based on thresholded predictions (with/out site weights) \cr
-		\code{\link{evalTjursR2}}: Tjur's R2 (with/out site weights) \cr
-		\code{\link{evalTSS}}: True Skill Statistic (TSS) (with/out site weights) \cr
-		\code{\link{modelSize}}: Number of response values in a model object \cr
+\code{\link[=evalAUC]{evalAUC()}}: AUC (with/out site weights) \cr
+\code{\link[=evalMultiAUC]{evalMultiAUC()}}: Multivariate version of AUC (with/out site weight) \cr
+\code{\link[=evalContBoyce]{evalContBoyce()}}: Continuous Boyce Index (with/out site weights) \cr
+\code{\link[=evalThreshold]{evalThreshold()}}: Thresholds to convert continuous predictions to binary predictions (with/out site weights) \cr
+\code{\link[=evalThresholdStats]{evalThresholdStats()}}: Model performance statistics based on thresholded predictions (with/out site weights) \cr
+\code{\link[=evalTjursR2]{evalTjursR2()}}: Tjur's R2 (with/out site weights) \cr
+\code{\link[=evalTSS]{evalTSS()}}: True Skill Statistic (TSS) (with/out site weights) \cr
+\code{\link[=modelSize]{modelSize()}}: Number of response values in a model object \cr
 }
 
 \section{Response curves and niche overlap}{
 
-		\code{\link{compareResponse}}: Compare model responses to a single variable \cr
-		\code{\link{nicheOverlapMetrics}}: Niche overlap metrics \cr
-		\code{\link{responseCurves}}: Create plots of response curves for one or more models \cr
+\code{\link[=compareResponse]{compareResponse()}}: Compare model responses to a single variable \cr
+\code{\link[=nicheOverlapMetrics]{nicheOverlapMetrics()}}: Niche overlap metrics \cr
+\code{\link[=responseCurves]{responseCurves()}}: Create plots of response curves for one or more models \cr
 }
 
 \section{Functions for rasters}{
 
-		\code{\link{bioticVelocity}}: Velocity of movement across a series of rasters \cr
-	\code{\link{getValueByCell}}: Get value(s) in raster cell(s) by cell number \cr
-	\code{\link{globalx}}: "Friendly" wrapper for terra::global() for calculating raster statistics \cr
-		\code{\link{interpolateRasts}}: Interpolate a stack of rasters \cr
-		\code{\link{longLatRasts}}: Generate rasters with values of longitude/latitude for cell values \cr
-		\code{\link{sampleRast}}: Sample raster with/out replacement \cr
-	\code{\link{setValueByCell}}: Set value(s) in raster cell(s) by cell number \cr
-		\code{\link{squareCellRast}}: Create a raster with square cells \cr
+\code{\link[=bioticVelocity]{bioticVelocity()}}: Velocity of movement across a series of rasters \cr
+\code{\link[=getValueByCell]{getValueByCell()}}: Get value(s) in raster cell(s) by cell number \cr
+\code{\link[=globalx]{globalx()}}: "Friendly" wrapper for terra::global() for calculating raster statistics \cr
+\code{\link[=interpolateRasts]{interpolateRasts()}}: Interpolate a stack of rasters \cr
+\code{\link[=longLatRasts]{longLatRasts()}}: Generate rasters with values of longitude/latitude for cell values \cr
+\code{\link[=sampleRast]{sampleRast()}}: Sample raster with/out replacement \cr
+\code{\link[=setValueByCell]{setValueByCell()}}: Set value(s) in raster cell(s) by cell number \cr
+\code{\link[=squareCellRast]{squareCellRast()}}: Create a raster with square cells \cr
 }
 
 \section{Coordinate reference systems}{
 
-		\code{\link{getCRS}}: Return a WKT2 string (coordinate reference system string) using a nickname \cr
-		\code{\link{crss}}: Table of coordinate reference systems and nicknames \cr
-		\code{\link{customAlbers}}: Create a custom Albers conic equal-area projection \cr
-		\code{\link{customLambert}}: Create a custom Lambert azimuthal equal-area projection \cr
-		\code{\link{customVNS}}: Create a custom "vertical near-side" projection \cr
+\code{\link[=getCRS]{getCRS()}}: Return a WKT2 string (coordinate reference system string) using a nickname \cr
+\code{\link[=crss]{crss()}}: Table of coordinate reference systems and nicknames \cr
+\code{\link[=customAlbers]{customAlbers()}}: Create a custom Albers conic equal-area projection \cr
+\code{\link[=customLambert]{customLambert()}}: Create a custom Lambert azimuthal equal-area projection \cr
+\code{\link[=customVNS]{customVNS()}}: Create a custom "vertical near-side" projection \cr
 }
 
 \section{Geographic utility functions}{
 
-	\code{\link{countPoints}}: Number of points in a "spatial points" object \cr
-		\code{\link{decimalToDms}}: Convert decimal coordinate to degrees-minutes-seconds \cr
-		\code{\link{dmsToDecimal}}: Convert degrees-minutes-seconds coordinate to decimal \cr
-		\code{\link{extentToVect}}: Convert extent to polygon \cr
-	\code{\link{plotExtent}}: Create a `SpatialPolygon` the same size as a plot region \cr
-	\code{\link{spatVectorToSpatial}}: Convert \code{SpatVector} object to a \code{Spatial}* object. \cr
+\code{\link[=countPoints]{countPoints()}}: Number of points in a "spatial points" object \cr
+\code{\link[=decimalToDms]{decimalToDms()}}: Convert decimal coordinate to degrees-minutes-seconds \cr
+\code{\link[=dmsToDecimal]{dmsToDecimal()}}: Convert degrees-minutes-seconds coordinate to decimal \cr
+\code{\link[=extentToVect]{extentToVect()}}: Convert extent to polygon \cr
+\code{\link[=plotExtent]{plotExtent()}}: Create a \code{SpatialPolygon} the same size as a plot region \cr
+\code{\link[=spatVectorToSpatial]{spatVectorToSpatial()}}: Convert SpatVector object to a Spatial* object. \cr
 }
 
 \section{Data}{
 
-		\code{\link{canada}}: Outline of Canada \cr
-		\code{\link{lemurs}}: Lemur occurrences \cr
-		\code{\link{mad0}}: Madagascar spatial object \cr
-		\code{\link{mad1}}: Madagascar spatial object \cr
-		\code{\link{madClim}}: Madagascar climate rasters for the present \cr
-		\code{\link{madClim2030}}: Madagascar climate rasters for the 2030s \cr
-		\code{\link{madClim2050}}: Madagascar climate rasters for the 2050s \cr
-		\code{\link{madClim2070}}: Madagascar climate rasters for the 2070s \cr
-		\code{\link{madClim2090}}: Madagascar climate rasters for the 2090s \cr
+\code{\link[=canada]{canada()}}: Outline of Canada \cr
+\code{\link[=lemurs]{lemurs()}}: Lemur occurrences \cr
+\code{\link[=mad0]{mad0()}}: Madagascar spatial object \cr
+\code{\link[=mad1]{mad1()}}: Madagascar spatial object \cr
+\code{\link[=madClim]{madClim()}}: Madagascar climate rasters for the present \cr
+\code{\link[=madClim2030]{madClim2030()}}: Madagascar climate rasters for the 2030s \cr
+\code{\link[=madClim2050]{madClim2050()}}: Madagascar climate rasters for the 2050s \cr
+\code{\link[=madClim2070]{madClim2070()}}: Madagascar climate rasters for the 2070s \cr
+\code{\link[=madClim2090]{madClim2090()}}: Madagascar climate rasters for the 2090s \cr
 }
 
 \seealso{

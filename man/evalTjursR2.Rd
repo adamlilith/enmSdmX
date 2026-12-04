@@ -22,7 +22,7 @@ evalTjursR2(
 
 \item{contrastWeight}{Weights of absence/background cases. The default is to assign each case a weight of 1.}
 
-\item{na.rm}{Logical. If \code{TRUE} then remove any presences and associated weights and background predictions and associated weights with \code{NA}s.}
+\item{na.rm}{Logical. If TRUE then remove any presences and associated weights and background predictions and associated weights with NAs.}
 
 \item{...}{Other arguments (unused).}
 }
@@ -55,5 +55,5 @@ evalTjursR2(pres, contrast, presWeight=presWeight, contrastWeight=contrastWeight
 Tjur, T. 2009. Coefficients of determination in logistic regression models-A new proposal: The coefficient of discrimination. \emph{The American Statistician} 63:366-372. \doi{10.1198/tast.2009.08210}
 }
 \seealso{
-\code{\link[predicts]{pa_evaluate}}, \code{\link{evalAUC}}, \code{\link{evalMultiAUC}}, \code{\link{evalContBoyce}}, \code{\link{evalThreshold}}, \code{\link{evalThresholdStats}}, \code{\link{evalTSS}}
+\code{\link[predicts:pa_evaluate]{predicts::pa_evaluate()}}, \code{\link[=evalAUC]{evalAUC()}}, \code{\link[=evalMultiAUC]{evalMultiAUC()}}, \code{\link[=evalContBoyce]{evalContBoyce()}}, \code{\link[=evalThreshold]{evalThreshold()}}, \code{\link[=evalThresholdStats]{evalThresholdStats()}}, \code{\link[=evalTSS]{evalTSS()}}
 }

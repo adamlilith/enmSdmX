@@ -1,4 +1,5 @@
-# enmSdmX 1.2.XX 2025-XX-XX
+# enmSdmX 1.2.14 2026-12-03
+- New function `geoFoldBalanced()` created geographically-distinct crossvalidation folds of equal size.  
 - Added WKT string "Equal Earth Greenwich" to data object `crss` (available through `getCRS()`).  
 - Minor updates to help.  
 

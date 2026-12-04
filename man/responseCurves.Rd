@@ -17,31 +17,31 @@ responseCurves(
 )
 }
 \arguments{
-\item{models}{Either a model object (like \code{glm}, \code{gam}, etc. -- any model produced by a \code{trainXYZ()} function), or a \code{list} of such model objects. If a single model object is passed, the function will create response curves for that model. If a list of model objects is passed, the function will create response curves for each model in the list. The models must be able to be passed to \code{\link{predictEnmSdm}}.}
+\item{models}{Either a model object (like glm, gam, etc. -- any model produced by a trainXYZ() function), or a list of such model objects. If a single model object is passed, the function will create response curves for that model. If a list of model objects is passed, the function will create response curves for each model in the list. The models must be able to be passed to \code{\link[=predictEnmSdm]{predictEnmSdm()}}.}
 
-\item{env}{A \code{data.frame} containing environmental data. Typically, this data represents the range of environmental conditions over which predictions will be made. The data must contain one column for each predictor variable in the model(s) for which response curves will be plotted. Values do not need to be in a particular order.}
+\item{env}{A data.frame containing environmental data. Typically, this data represents the range of environmental conditions over which predictions will be made. The data must contain one column for each predictor variable in the model(s) for which response curves will be plotted. Values do not need to be in a particular order.}
 
-\item{ref}{Either \code{NULL} (default), a \code{data.frame}, or a named vector of number ic values. These are used for setting the value of non-focal variables.
+\item{ref}{Either NULL (default), a data.frame, or a named vector of number ic values. These are used for setting the value of non-focal variables.
 \itemize{
-  \item \code{NULL}: The function will use the mean value of each predictor in \code{env} as the "constant" value for each predictor.
-  \item \code{data.frame}: Mean values across each predictor are used as their "constant" values.
-  \item \code{named vector}: The names of the vector should correspond to the names of the predictors in \code{env}. The values of the vector should be the "constant" values for each predictor.
+\item NULL: The function will use the mean value of each predictor in env as the "constant" value for each predictor.
+\item data.frame: Mean values across each predictor are used as their "constant" values.
+\item named vector: The names of the vector should correspond to the names of the predictors in env. The values of the vector should be the "constant" values for each predictor.
 }}
 
-\item{vars}{Either \code{NULL} (default) or a character vector of predictor names. If \code{NULL}, response curves will be plotted for all predictors in \code{env}. If a character vector, response curves will be plotted for the predictors specified in \code{vars}.}
+\item{vars}{Either NULL (default) or a character vector of predictor names. If NULL, response curves will be plotted for all predictors in env. If a character vector, response curves will be plotted for the predictors specified in vars.}
 
-\item{modelNames}{Either \code{NULL} or a character vector of model names. If \code{NULL} (default), the names of the models will be set to 'Model 1', 'Model 2', etc. If a character vector, the names of the models will be set to the values in \code{modelNames}. The length of \code{modelNames} must be equal to the number of models passed to \code{models}.}
+\item{modelNames}{Either NULL or a character vector of model names. If NULL (default), the names of the models will be set to 'Model 1', 'Model 2', etc. If a character vector, the names of the models will be set to the values in modelNames. The length of modelNames must be equal to the number of models passed to models.}
 
-\item{constantFx}{Function used to calculate the constant value for each predictor. The default is \code{mean}. The function must take a numeric vector as input and return a single numeric value. The function is applied to each column of \code{ref} to "calculate" the constant value for each predictor.}
+\item{constantFx}{Function used to calculate the constant value for each predictor. The default is mean. The function must take a numeric vector as input and return a single numeric value. The function is applied to each column of ref to "calculate" the constant value for each predictor.}
 
-\item{combine}{Logical. If \code{TRUE} (default), graphs will be combined using \code{\link[cowplot]{plot_grid}}. If \code{FALSE}, the output will be a \code{list} object, with one plot per element.}
+\item{combine}{Logical. If TRUE (default), graphs will be combined using \code{\link[cowplot:plot_grid]{cowplot::plot_grid()}}. If FALSE, the output will be a list object, with one plot per element.}
 
-\item{ncol}{Number of columns to use when combining plots. If \code{combine = FALSE}, this argument is ignored. Default is \code{NULL}, in which case the function will use the square root of the number of plots as the number of columns.}
+\item{ncol}{Number of columns to use when combining plots. If combine = FALSE, this argument is ignored. Default is NULL, in which case the function will use the square root of the number of plots as the number of columns.}
 
 \item{n}{Number of points to use for each variable in the response curve. Default is 200.}
 }
 \value{
-Either a \pkg{ggplot} \code{grob} object or a \code{list} of \pkg{ggplot} \code{grob} objects.
+Either a \strong{ggplot} grob object or a list of \strong{ggplot} grob objects.
 }
 \description{
 This function creates plots of response curves for one or more models. Response curves show how model predictions change as a particular predictor is changed, while holding all other predictors constant. The function can plot response curves for a single model or for multiple models, and can plot response curves for multiple predictors across multiple models.

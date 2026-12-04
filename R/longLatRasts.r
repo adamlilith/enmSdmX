@@ -2,16 +2,14 @@
 #'
 #' This function generates a raster stack with two rasters, one with cell values equal to the cell's longitude and the other with cell values equal to the cell's latitude.
 #'
-#' @param x \code{SpatRaster} object. The output will have the same resolution, extent, and coordinate projection system as \code{x}.
+#' @param x SpatRaster object. The output will have the same resolution, extent, and coordinate projection system as x.
 #' @param m Any of:
-#'	\itemize{
-#'		\item \code{TRUE} (default): Calculate longitude and latitude only for cells that are not \code{NA}.
-#'		\item \code{FALSE}: Calculate longitude and latitude for all cells.
-#'		\item A \code{SpatRaster} object: Force any cells that are \code{NA} in this raster to also be \code{NA} in the output.
-#'	}
-#' @param filePath String or \code{NULL}. If a string, then this is the path (not including file name) to which to write the raster stack with longitude/latitude rasters. If \code{NULL} then no file is written.
-#' @param ... Arguments to pass to \code{writeRaster} (if \code{filePath} is not \code{NULL}).
-#' @return Object of class \code{SpatRaster}.
+#' * TRUE (default): Calculate longitude and latitude only for cells that are not NA.
+#' * FALSE: Calculate longitude and latitude for all cells.
+#' * A SpatRaster object: Force any cells that are NA in this raster to also be NA in the output.
+#' @param filePath String or NULL. If a string, then this is the path (not including file name) to which to write the raster stack with longitude/latitude rasters. If NULL then no file is written.
+#' @param ... Arguments to pass to writeRaster (if filePath is not NULL).
+#' @return Object of class SpatRaster.
 #' @examples
 #' 
 #' library(terra)

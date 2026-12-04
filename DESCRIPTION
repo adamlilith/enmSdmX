@@ -1,8 +1,8 @@
 Package: enmSdmX
 Type: Package
 Title: Species Distribution Modeling and Ecological Niche Modeling
-Version: 1.2.13
-Date: 2025-04-10
+Version: 1.2.14
+Date: 2026-12-03
 Authors@R: 
 	c(
 		person(
@@ -43,7 +43,7 @@ Imports:
 	maxnet,
 	methods,
 	mgcv,
-	omnibus,
+	omnibus (>= 1.2.16),
 	parallel,
 	predicts,
 	ranger,
@@ -52,22 +52,22 @@ Imports:
 	sf,
 	shiny,
 	sp,
-	statisfactory,
+	statisfactory (>= 1.0.5),
 	stats,
 	terra,
 	utils
 Suggests:
 	brglm2,
 	cluster,
-	gecko,
-	geodata,
 	knitr,
+	pkgdown,
 	rgbif,
 	rmarkdown
 LazyData: true
 LazyLoad: yes
-URL: https://github.com/adamlilith/enmSdmX
+URL: https://adamlilith.github.io/enmSdmX/, https://github.com/adamlilith/enmSdmX
 BugReports: https://github.com/adamlilith/enmSdmX/issues
 Encoding: UTF-8
 License: MIT + file LICENSE
-RoxygenNote: 7.3.2
+Roxygen: list(markdown = TRUE)
+Config/roxygen2/version: 8.1.2

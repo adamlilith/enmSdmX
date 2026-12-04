@@ -5,7 +5,7 @@
 \alias{mad1}
 \title{Madagascar spatial object}
 \format{
-An object of class \code{sf}.
+An object of class sf.
 }
 \source{
 \href{https://gadm.org}{GADM}

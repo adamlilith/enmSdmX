@@ -5,14 +5,14 @@
 #' @param contrast Predictions at absence/background sites.
 #' @param presWeight Weights of presence cases. The default is to assign each presence case a weight of 1.
 #' @param contrastWeight Weights of absence/background cases. The default is to assign each case a weight of 1.
-#' @param na.rm Logical. If \code{TRUE} then remove any presences and associated weights and background predictions and associated weights with \code{NA}s.
+#' @param na.rm Logical. If TRUE then remove any presences and associated weights and background predictions and associated weights with NAs.
 #' @param ... Other arguments (unused).
 #'
 #' @return Numeric value.
 #'
-#' @references Tjur, T. 2009. Coefficients of determination in logistic regression models-A new proposal: The coefficient of discrimination. \emph{The American Statistician} 63:366-372. \doi{10.1198/tast.2009.08210}
+#' @references Tjur, T. 2009. Coefficients of determination in logistic regression models-A new proposal: The coefficient of discrimination. *The American Statistician* 63:366-372. \doi{10.1198/tast.2009.08210}
 #'
-#' @seealso \code{\link[predicts]{pa_evaluate}}, \code{\link{evalAUC}}, \code{\link{evalMultiAUC}}, \code{\link{evalContBoyce}}, \code{\link{evalThreshold}}, \code{\link{evalThresholdStats}}, \code{\link{evalTSS}}
+#' @seealso [predicts::pa_evaluate()], [evalAUC()], [evalMultiAUC()], [evalContBoyce()], [evalThreshold()], [evalThresholdStats()], [evalTSS()]
 #'
 #' @examples
 #' pres <- seq(0.5, 1, by=0.1)

@@ -1,47 +1,43 @@
 #' Calibrate a boosted regression tree (generalized boosting machine) model
 #'
-#' This function calibrates a boosted regression tree (or gradient boosting machine) model, and is a wrapper for \code{\link[gbm]{gbm}}. The function uses a grid search to assess the best combination of learning rate, tree depth, and bag fraction based on cross-validated deviance. If a particular combination of parameters leads to an unconverged model, the script attempts again using slightly different parameters. Its output is any or all of: a table with deviance of evaluated models; all evaluated models; and/or the single model with the lowest deviance.
+#' This function calibrates a boosted regression tree (or gradient boosting machine) model, and is a wrapper for [gbm::gbm()]. The function uses a grid search to assess the best combination of learning rate, tree depth, and bag fraction based on cross-validated deviance. If a particular combination of parameters leads to an unconverged model, the script attempts again using slightly different parameters. Its output is any or all of: a table with deviance of evaluated models; all evaluated models; and/or the single model with the lowest deviance.
 #'
 #' @param data Data frame.
-#' @param resp Response variable. This is either the name of the column in \code{data} or an integer indicating the column in \code{data} that has the response variable. The default is to use the first column in \code{data} as the response.
-#' @param preds Character vector or integer vector. Names of columns or column indices of predictors. The default is to use the second and subsequent columns in \code{data}.
+#' @param resp Response variable. This is either the name of the column in data or an integer indicating the column in data that has the response variable. The default is to use the first column in data as the response.
+#' @param preds Character vector or integer vector. Names of columns or column indices of predictors. The default is to use the second and subsequent columns in data.
 #' @param family Character. Name of error family.
 #' @param learningRate Numeric. Learning rate at which model learns from successive trees (Elith et al. 2008 recommend 0.0001 to 0.1).
 #' @param treeComplexity Positive integer. Tree complexity: depth of branches in a single tree (1 to 16).
-#' @param bagFraction Numeric in the range [0, 1]. Bag fraction: proportion of data used for training in cross-validation (Elith et al. 2008 recommend 0.5 to 0.7).
+#' @param bagFraction Numeric in the range `[0, 1]`. Bag fraction: proportion of data used for training in cross-validation (Elith et al. 2008 recommend 0.5 to 0.7).
 #' @param minTrees Positive integer. Minimum number of trees to be scored as a "usable" model (Elith et al. 2008 recommend at least 1000). Default is 1000.
 #' @param maxTrees Positive integer. Maximum number of trees in model set.
-#' @param tries Integer > 0. Number of times to try to train a model with a particular set of tuning parameters. The function will stop training the first time a model converges (usually on the first attempt). Non-convergence seems to be related to the number of trees tried in each step.  So if non-convergence occurs then the function automatically increases the number of trees in the step size until \code{tries} is reached.
-#' @param tryBy Character vector. A list that contains one or more of \code{'learningRate'}, \code{'treeComplexity'}, \code{numTrees}, and/or \code{'stepSize'}. If a given combination of \code{learningRate}, \code{treeComplexity}, \code{numTrees}, \code{stepSize}, and \code{bagFraction} do not allow model convergence then then the function tries again but with alterations to any of the arguments named in \code{tryBy}:
-#' * \code{learningRate}: Decrease the learning rate by a factor of 10.
-#' * \code{treeComplexity}: Randomly increase/decrease tree complexity by 1 (minimum of 1).
-#' * \code{maxTrees}: Increase number of trees by 20%.
-#' * \code{stepSize}: Increase step size (argument \code{n.trees} in \code{gbm.step()}) by 50%.
-#' If \code{tryBy} is NULL then the function attempts to train the model with the same parameters up to \code{tries} times.
+#' @param tries Integer > 0. Number of times to try to train a model with a particular set of tuning parameters. The function will stop training the first time a model converges (usually on the first attempt). Non-convergence seems to be related to the number of trees tried in each step.  So if non-convergence occurs then the function automatically increases the number of trees in the step size until tries is reached.
+#' @param tryBy Character vector. A list that contains one or more of 'learningRate', 'treeComplexity', numTrees, and/or 'stepSize'. If a given combination of learningRate, treeComplexity, numTrees, stepSize, and bagFraction do not allow model convergence then then the function tries again but with alterations to any of the arguments named in tryBy:
+#' * learningRate: Decrease the learning rate by a factor of 10.
+#' * treeComplexity: Randomly increase/decrease tree complexity by 1 (minimum of 1).
+#' * maxTrees: Increase number of trees by 20%.
+#' * stepSize: Increase step size (argument n.trees in gbm.step()) by 50%.
+#' If tryBy is NULL then the function attempts to train the model with the same parameters up to tries times.
 #' @param w Weights. Any of:
-#' \itemize{
-#'	\item \code{TRUE}: Causes the total weight of presences to equal the total weight of absences (if \code{family='binomial'})
-#' 	\item \code{FALSE}: Each datum is assigned a weight of 1.
-#'  \item A numeric vector of weights, one per row in \code{data}.
-#' 	\item The name of the column in \code{data} that contains site weights.
-#' }
-#' @param anyway Logical. If \code{FALSE} (default), it is possible for no models to be returned if none converge and/or none had a number of trees is >= \code{minTrees}). If \code{TRUE} then all models are returned but with a warning.
+#' * TRUE: Causes the total weight of presences to equal the total weight of absences (if family='binomial')
+#' * FALSE: Each datum is assigned a weight of 1.
+#' * A numeric vector of weights, one per row in data.
+#' * The name of the column in data that contains site weights.
+#' @param anyway Logical. If FALSE (default), it is possible for no models to be returned if none converge and/or none had a number of trees is >= minTrees). If TRUE then all models are returned but with a warning.
 #' @param out Character vector. One or more values:
-#' \itemize{
-#' 	\item	\code{'model'}: Model with the lowest deviance.
-#' 	\item	\code{'models'}: All models evaluated, sorted from lowest to highest deviance.
-#' 	\item	\code{'tuning'}: Data frame with tuning parameters, one row per model, sorted by deviance.
-#' }
-#' @param cores Integer >= 1. Number of cores to use when calculating multiple models. Default is 1.  If you have issues when \code{cores} > 1, please see the \code{\link{troubleshooting_parallel_operations}} guide.
-#' @param verbose Logical. If \code{TRUE} display progress.
+#' * 'model': Model with the lowest deviance.
+#' * 'models': All models evaluated, sorted from lowest to highest deviance.
+#' * 'tuning': Data frame with tuning parameters, one row per model, sorted by deviance.
+#' @param cores Integer >= 1. Number of cores to use when calculating multiple models. Default is 1.  If you have issues when cores > 1, please see the [troubleshooting_parallel_operations()] guide.
+#' @param verbose Logical. If TRUE display progress.
 #' @param ... Additional arguments (not used).
 #'
-#' @return The object that is returned depends on the value of the \code{out} argument. It can be a model object, a data frame, a list of models, or a list of two or more of these.
+#' @return The object that is returned depends on the value of the out argument. It can be a model object, a data frame, a list of models, or a list of two or more of these.
 #'
-#' @seealso \code{\link[gbm]{gbm}}
+#' @seealso [gbm::gbm()]
 #'
 #' @references
-#' Elith, J., J.R. Leathwick, & T. Hastie. 2008. A working guide to boosted regression trees. \emph{Journal of Animal Ecology} 77:802-813. \doi{10.1111/j.1365-2656.2008.01390.x}
+#' Elith, J., J.R. Leathwick, & T. Hastie. 2008. A working guide to boosted regression trees. *Journal of Animal Ecology* 77:802-813. \doi{10.1111/j.1365-2656.2008.01390.x}
 #'
 #' @example man/examples/trainXYZ_examples.R
 #'

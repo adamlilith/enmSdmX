@@ -27,28 +27,28 @@ evalContBoyce(
 
 \item{numBins}{Positive integer. Number of (overlapping) bins into which to divide predictions.}
 
-\item{binWidth}{Positive numeric value < 1. Size of a bin. Each bin will be \code{binWidth * (max - min)}. If \code{autoWindow} is \code{FALSE} (the default) then \code{min} is 0 and \code{max} is 1. If \code{autoWindow} is \code{TRUE} then \code{min} and \code{max} are the maximum and minimum value of all predictions in the background and presence sets (i.e., not necessarily 0 and 1).}
+\item{binWidth}{Positive numeric value < 1. Size of a bin. Each bin will be binWidth * (max - min). If autoWindow is FALSE (the default) then min is 0 and max is 1. If autoWindow is TRUE then min and max are the maximum and minimum value of all predictions in the background and presence sets (i.e., not necessarily 0 and 1).}
 
-\item{presWeight}{Numeric vector same length as \code{pres}. Relative weights of presence sites. The default is to assign each presence a weight of 1.}
+\item{presWeight}{Numeric vector same length as pres. Relative weights of presence sites. The default is to assign each presence a weight of 1.}
 
-\item{contrastWeight}{Numeric vector same length as \code{contrast}. Relative weights of background sites. The default is to assign each presence a weight of 1.}
+\item{contrastWeight}{Numeric vector same length as contrast. Relative weights of background sites. The default is to assign each presence a weight of 1.}
 
-\item{autoWindow}{Logical. If \code{FALSE} calculate bin boundaries starting at 0 and ending at 1 + epsilon (where epsilon is a very small number to assure inclusion of cases that equal 1 exactly). If \code{TRUE} (default) then calculate bin boundaries starting at minimum predicted value and ending at maximum predicted value.}
+\item{autoWindow}{Logical. If FALSE calculate bin boundaries starting at 0 and ending at 1 + epsilon (where epsilon is a very small number to assure inclusion of cases that equal 1 exactly). If TRUE (default) then calculate bin boundaries starting at minimum predicted value and ending at maximum predicted value.}
 
-\item{method}{Character. Type of correlation to calculate. The default is \code{'spearman'}, the Spearman rank correlation coefficient used by Boyce et al. (2002) and Hirzel et al. (2006), which is the "traditional" CBI. In contrast, \code{'pearson'} or \code{'kendall'} can be used instead.  See \code{\link[stats]{cor}} for more details.}
+\item{method}{Character. Type of correlation to calculate. The default is 'spearman', the Spearman rank correlation coefficient used by Boyce et al. (2002) and Hirzel et al. (2006), which is the "traditional" CBI. In contrast, 'pearson' or 'kendall' can be used instead.  See \code{\link[stats:cor]{stats::cor()}} for more details.}
 
-\item{dropZeros}{Logical. If \code{TRUE} then drop all bins in which the frequency of presences is 0.}
+\item{dropZeros}{Logical. If TRUE then drop all bins in which the frequency of presences is 0.}
 
-\item{graph}{Logical. If \code{TRUE} then plot P vs E and P/E versus bin.}
+\item{graph}{Logical. If TRUE then plot P vs E and P/E versus bin.}
 
-\item{table}{Logical. If \code{TRUE}, the function will also return a table of P (proportion of presence weights per bin), E (expected proportion of presence weights per bin--from contrast sites), and the ratio of the two.}
+\item{table}{Logical. If TRUE, the function will also return a table of P (proportion of presence weights per bin), E (expected proportion of presence weights per bin--from contrast sites), and the ratio of the two.}
 
-\item{na.rm}{Logical. If \code{TRUE} then remove any presences and associated weights and background predictions and associated weights with \code{NA}s.}
+\item{na.rm}{Logical. If TRUE then remove any presences and associated weights and background predictions and associated weights with NAs.}
 
 \item{...}{Other arguments (not used).}
 }
 \value{
-Numeric value, or if \code{table} is \code{TRUE}, then a list object with CBI plus a data frame with P (proportion of presence weights per bin), E (expected proportion of presence weights per bin--from contrast sites), and the ratio of the two.
+Numeric value, or if table is TRUE, then a list object with CBI plus a data frame with P (proportion of presence weights per bin), E (expected proportion of presence weights per bin--from contrast sites), and the ratio of the two.
 }
 \description{
 This function calculates the continuous Boyce index (CBI), a measure of model accuracy for presence-only test data.
@@ -68,10 +68,10 @@ evalContBoyce(pres, contrast, presWeight=presWeight)
 
 }
 \references{
-Boyce, M.S., Vernier, P.R., Nielsen, S.E., and Schmiegelow, F.K.A.  2002.  Evaluating resource selection functions.  \emph{Ecological Modeling} 157:281-300. \doi{https://doi.org/10.1016/S0304-3800(02)00200-4}
+Boyce, M.S., Vernier, P.R., Nielsen, S.E., and Schmiegelow, F.K.A.  2002.  Evaluating resource selection functions.  \emph{Ecological Modeling} 157:281-300. \doi{10.1016/S0304-3800(02)00200-4}
 
 Hirzel, A.H., Le Lay, G., Helfer, V., Randon, C., and Guisan, A.  2006.  Evaluating the ability of habitat suitability models to predict species presences.  \emph{Ecological Modeling} 199:142-152. \doi{10.1016/j.ecolmodel.2006.05.017}
 }
 \seealso{
-\code{\link[stats]{cor}}, \code{\link[predicts]{pa_evaluate}}, \code{\link{evalAUC}}, \code{\link{evalMultiAUC}}, \code{\link{evalContBoyce}}, \code{\link{evalThreshold}}, \code{\link{evalThresholdStats}}, \code{\link{evalTjursR2}}, \code{\link{evalTSS}}
+\code{\link[stats:cor]{stats::cor()}}, \code{\link[predicts:pa_evaluate]{predicts::pa_evaluate()}}, \code{\link[=evalAUC]{evalAUC()}}, \code{\link[=evalMultiAUC]{evalMultiAUC()}}, \code{\link[=evalContBoyce]{evalContBoyce()}}, \code{\link[=evalThreshold]{evalThreshold()}}, \code{\link[=evalThresholdStats]{evalThresholdStats()}}, \code{\link[=evalTjursR2]{evalTjursR2()}}, \code{\link[=evalTSS]{evalTSS()}}
 }

@@ -13,7 +13,7 @@ customLambert(x)
 customVNS(x, alt = 35800)
 }
 \arguments{
-\item{x}{Either an object of class \code{SpatRaster}, \code{SpatVector}, or \code{sf}, \emph{or} a numeric vector with two values (longitude and latitude of the center of the projection), \emph{or} a two-column matrix/data frame with the centroid of the projection.}
+\item{x}{Either an object of class SpatRaster, SpatVector, or sf, \emph{or} a numeric vector with two values (longitude and latitude of the center of the projection), \emph{or} a two-column matrix/data frame with the centroid of the projection.}
 
 \item{alt}{Altitude in meters of the viewpoint in km. The default (35800 km) is geosynchronous orbit.}
 }
@@ -26,8 +26,8 @@ These functions take as input either a spatial object or coordinate pair and a c
 \item Albers conic equal-area
 \item Lambert azimuthal equal-area
 \item Vertical near-side (i.e., as the world appears from geosynchronous orbit)
-}
 Please note that these are \emph{NOT} standard projections, so do not have an EPSG or like code.
+}
 }
 \section{Functions}{
 \itemize{
@@ -87,5 +87,5 @@ plot(canVert, main = 'Vertical')
 par(oldPar)
 }
 \seealso{
-\code{\link{getCRS}}, \code{\link{customAlbers}}, \code{\link{customLambert}}, \code{\link{customVNS}}
+\code{\link[=getCRS]{getCRS()}}, \code{\link[=customAlbers]{customAlbers()}}, \code{\link[=customLambert]{customLambert()}}, \code{\link[=customVNS]{customVNS()}}
 }

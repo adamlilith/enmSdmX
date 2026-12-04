@@ -1,18 +1,16 @@
 #' Custom coordinate reference system WKT2 string
 #'
 #' These functions take as input either a spatial object or coordinate pair and a custom WKT2 (well-known text) coordinate reference system string centered on the object or coordinate. Projections include:
-#' \itemize{
-#'	\item Albers conic equal-area
-#'	\item Lambert azimuthal equal-area
-#'	\item Vertical near-side (i.e., as the world appears from geosynchronous orbit)
-#' }
-#' Please note that these are \emph{NOT} standard projections, so do not have an EPSG or like code.
+#' * Albers conic equal-area
+#' * Lambert azimuthal equal-area
+#' * Vertical near-side (i.e., as the world appears from geosynchronous orbit)
+#' Please note that these are *NOT* standard projections, so do not have an EPSG or like code.
 #'
-#' @param x 	Either an object of class \code{SpatRaster}, \code{SpatVector}, or \code{sf}, \emph{or} a numeric vector with two values (longitude and latitude of the center of the projection), \emph{or} a two-column matrix/data frame with the centroid of the projection.
+#' @param x 	Either an object of class SpatRaster, SpatVector, or sf, *or* a numeric vector with two values (longitude and latitude of the center of the projection), *or* a two-column matrix/data frame with the centroid of the projection.
 #'
 #' @return A WKT2 (well-known text) string.
 #'
-#' @seealso \code{\link{getCRS}}, \code{\link{customAlbers}}, \code{\link{customLambert}}, \code{\link{customVNS}}
+#' @seealso [getCRS()], [customAlbers()], [customLambert()], [customVNS()]
 #'
 #' @example man/examples/customCRS_examples.r
 #'
