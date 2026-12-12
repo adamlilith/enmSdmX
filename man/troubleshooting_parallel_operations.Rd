@@ -4,12 +4,15 @@
 \alias{troubleshooting_parallel_operations}
 \title{Troubleshooting parallel operations}
 \description{
-This is a guide to solving issues with running functions that can use more than one core. This includes the \code{train}\emph{XYZ} functions, \code{\link{bioticVelocity}}, and \code{\link{predictEnmSdm}}. Each of these function has the argument \code{cores}. By default, the value of \code{cores} is 1, so the function will use only one core. By setting this higher, you can use more cores on your machine.  However, occasionally you will run into the error:\cr
-\code{Error in checkForRemoteErrors(lapply(cl, recvResult)) :}\cr
-\code{  2 nodes produced errors; first error: object '.doSnowGlobals' not found}\cr
-This means that the worker "nodes" (different instances of \code{R} started by the function to run in parallel) cannot find the \pkg{doParallel} package, even if it is installed on your system.
+This is a guide to solving issues with running functions that can use more than one core. This includes the train\emph{XYZ} functions, \code{\link[=bioticVelocity]{bioticVelocity()}}, and \code{\link[=predictEnmSdm]{predictEnmSdm()}}. Each of these function has the argument cores. By default, the value of cores is 1, so the function will use only one core. By setting this higher, you can use more cores on your machine.  However, occasionally you will run into the error:
 
-There are several solutions to this issue. One of them may work for you, and none are inherent to \pkg{enmSdmX}, as far as I can tell.
+\if{html}{\out{<div class="sourceCode">}}\preformatted{Error in checkForRemoteErrors(lapply(cl, recvResult)) :
+2 nodes produced errors; first error: object '.doSnowGlobals' not found
+}\if{html}{\out{</div>}}
+
+This means that the worker "nodes" (different instances of R started by the function to run in parallel) cannot find the \code{doParallel} package, even if it is installed on your system.
+
+There are several solutions to this issue. One of them may work for you, and none are inherent to \code{enmSdmX}, as far as I can tell.
 }
 \section{Anti-virus is blocking R}{
 
@@ -18,9 +21,9 @@ Strangely enough, running R in parallel sometimes looks like you are accessing t
 
 \section{Your R packages are not stored in the "traditional" place}{
 
-R has a default directory where packages are stored on any system. If your packages are stored in a different place, worker nodes may not be able to find them \emph{if} you use \code{\link{setwd}} to change the working directory. I do not know if you have to set the working directory back to the default for your system, or if you have to change it to the folder that \emph{contains} the folder where your R packages reside (for me, they are the same directory). You can see what your current working directory is using \code{\link{getwd}}. RStudio will often change this directory automatically.
+R has a default directory where packages are stored on any system. If your packages are stored in a different place, worker nodes may not be able to find them \emph{if} you use \code{\link[=setwd]{setwd()}} to change the working directory. I do not know if you have to set the working directory back to the default for your system, or if you have to change it to the folder that \emph{contains} the folder where your R packages reside (for me, they are the same directory). You can see what your current working directory is using \code{\link[=getwd]{getwd()}}. RStudio will often change this directory automatically.
 
-So, if you get this error, try using \code{\link{setwd}} to set your working directory to the default one for your system, or to the folder that contains the folder that contains your packages.
+So, if you get this error, try using \code{\link[=setwd]{setwd()}} to set your working directory to the default one for your system, or to the folder that contains the folder that contains your packages.
 }
 
 \section{Let me know}{

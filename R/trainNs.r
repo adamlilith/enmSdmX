@@ -3,47 +3,41 @@
 #' This function constructs a natural-spline model by evaluating all possible models given the available predictors and constraints. "Constraints" in this case include the degrees of freedom for a spline, whether or not interaction terms are included, minimum number of presence sites per model term, and maximum number of terms to include in the model. Its output is any or all of: the most parsimonious model (lowest AICc); all models evaluated; and/or a table with AICc for all evaluated models.
 #'
 #' @param data Data frame.
-#' @param resp Response variable. This is either the name of the column in \code{data} or an integer indicating the column in \code{data} that has the response variable. The default is to use the first column in \code{data} as the response.
-#' @param preds Character vector or integer vector. Names of columns or column indices of predictors. The default is to use the second and subsequent columns in \code{data}.
-#' @param scale Either \code{NA} (default), or \code{TRUE} or \code{FALSE}. If \code{TRUE}, the predictors will be centered and scaled by dividing by subtracting their means then dividing by their standard deviations. The means and standard deviations will be returned in the model object under an element named "\code{scales}". For example, if you do something like \code{model <- trainNS(data, scale=TRUE)}, then you can get the means and standard deviations using \code{model$scales$means} and \code{model$scales$sds}. If \code{FALSE}, no scaling is done. If \code{NA} (default), then the function will check to see if non-factor predictors have means ~0 and standard deviations ~1. If not, then a warning will be printed, but the function will continue to do its operations.
-#' @param method Character, name of function used to solve. This can be \code{'glm.fit'} (default), \code{'brglmFit'} (from the \pkg{brglm2} package), or another function.
-#' @param df A vector of integers > 0 or \code{NULL}. Sets flexibility of model fit. See documentation for \code{\link[splines]{ns}}.
-#' @param interaction If \code{TRUE} (default), include two-way interaction terms.
-#' @param interceptOnly If \code{TRUE} (default) and model selection is enabled, then include an intercept-only model.
+#' @param resp Response variable. This is either the name of the column in data or an integer indicating the column in data that has the response variable. The default is to use the first column in data as the response.
+#' @param preds Character vector or integer vector. Names of columns or column indices of predictors. The default is to use the second and subsequent columns in data.
+#' @param scale Either NA (default), or TRUE or FALSE. If TRUE, the predictors will be centered and scaled by dividing by subtracting their means then dividing by their standard deviations. The means and standard deviations will be returned in the model object under an element named "scales". For example, if you do something like model <- trainNS(data, scale=TRUE), then you can get the means and standard deviations using model$scales$means and model$scales$sds. If FALSE, no scaling is done. If NA (default), then the function will check to see if non-factor predictors have means ~0 and standard deviations ~1. If not, then a warning will be printed, but the function will continue to do its operations.
+#' @param method Character, name of function used to solve. This can be 'glm.fit' (default), 'brglmFit' (from the **brglm2** package), or another function.
+#' @param df A vector of integers > 0 or NULL. Sets flexibility of model fit. See documentation for [splines::ns()].
+#' @param interaction If TRUE (default), include two-way interaction terms.
+#' @param interceptOnly If TRUE (default) and model selection is enabled, then include an intercept-only model.
 #' @param presPerTermFinal Minimum number of presence sites per term in initial starting model.
 #' @param maxTerms Maximum number of terms to be used in any model, not including the intercept (default is 8).
 #' @param w Weights. Any of:
-#' \itemize{
-#'	\item \code{TRUE}: Causes the total weight of presences to equal the total weight of absences (if \code{family='binomial'})
-#' 	\item \code{FALSE}: Each datum is assigned a weight of 1.
-#'  \item A numeric vector of weights, one per row in \code{data}.
-#' 	\item The name of the column in \code{data} that contains site weights.
-#' }
-#' @param family Name of family for data error structure (see \code{\link[stats]{family}}).
-#' @param removeInvalid Logical. If \code{TRUE} (default), remove models that either did not converge or have parameter estimates near the boundaries (usually negative or positive infinity).
-#' @param failIfNoValid Logical. If \code{TRUE} (default), and the "full" model either does not converge or has parameters near the boundary, then the function will fail. If \code{FALSE}, then return \code{NULL} in this case.
+#' * TRUE: Causes the total weight of presences to equal the total weight of absences (if family='binomial')
+#' * FALSE: Each datum is assigned a weight of 1.
+#' * A numeric vector of weights, one per row in data.
+#' * The name of the column in data that contains site weights.
+#' @param family Name of family for data error structure (see [stats::family()]).
+#' @param removeInvalid Logical. If TRUE (default), remove models that either did not converge or have parameter estimates near the boundaries (usually negative or positive infinity).
+#' @param failIfNoValid Logical. If TRUE (default), and the "full" model either does not converge or has parameters near the boundary, then the function will fail. If FALSE, then return NULL in this case.
 #' @param out Character vector. One or more values:
-#' \itemize{
-#' 	\item	\code{'model'}: Model with the lowest AICc.
-#' 	\item	\code{'models'}: All models evaluated, sorted from lowest to highest AICc (lowest is best).
-#' 	\item	\code{'tuning'}: Data frame with tuning parameters, one row per model, sorted by AICc.
-#' }
-#' @param cores Number of cores to use. Default is 1. If you have issues when \code{cores} > 1, please see the \code{\link{troubleshooting_parallel_operations}} guide.
-#' @param verbose Logical. If \code{TRUE} then display intermediate results on the display device. Default is \code{FALSE}.
-#' @param ... Arguments to send to \code{\link[stats]{glm}}.
+#' * 'model': Model with the lowest AICc.
+#' * 'models': All models evaluated, sorted from lowest to highest AICc (lowest is best).
+#' * 'tuning': Data frame with tuning parameters, one row per model, sorted by AICc.
+#' @param cores Number of cores to use. Default is 1. If you have issues when cores > 1, please see the [troubleshooting_parallel_operations()] guide.
+#' @param verbose Logical. If TRUE then display intermediate results on the display device. Default is FALSE.
+#' @param ... Arguments to send to [stats::glm()].
 #'
 #' @details
 #' This function is designed to find the most parsimonious model given the amount of calibration data that is available to it. `trainNS()` can work with any data, but has been designed to work specifically as a species distribution model where the response is either binary (default) or abundance. Specifically, it 1) identifies the most parsimonious model (lowest AICc) with 2) optimal flexibility (optimal degrees of freedom in splines) and 3) allows for (but does not require) interaction terms between predictors (if desired). If the defaults are used, the following procedure is applied:
-#' \itemize{
-#'	\item Constructing a set of simple model terms, each with 1 to 4 degrees of freedom. Terms can be univariate or bilabiate (two-way interactions). Predictors can be continuous or factors. If any simple models has convergence issues or boundary issues (coefficients that approach negative or positive infinity), it is removed.
-#'  \item Constructing a series of models, each with one of the terms, then using the models to rank terms by AICc.
-#'  \item From the top set of terms, creating a "full" model. The full model will ensure the maximum number of terms is <= `maxTerms`, and that for each term, there are at least `presPerTermFinal` data points.
-#'  \item All possible submodels, plus the full model, are evaluated and ranked by AICc.  If a model has convergence or boundary issues, it is removed from the set. The most parsimonious model (lowest AICc) is returned.
-#'}
+#' * Constructing a set of simple model terms, each with 1 to 4 degrees of freedom. Terms can be univariate or bilabiate (two-way interactions). Predictors can be continuous or factors. If any simple models has convergence issues or boundary issues (coefficients that approach negative or positive infinity), it is removed.
+#' * Constructing a series of models, each with one of the terms, then using the models to rank terms by AICc.
+#' * From the top set of terms, creating a "full" model. The full model will ensure the maximum number of terms is <= `maxTerms`, and that for each term, there are at least `presPerTermFinal` data points.
+#' * All possible submodels, plus the full model, are evaluated and ranked by AICc.  If a model has convergence or boundary issues, it is removed from the set. The most parsimonious model (lowest AICc) is returned.
 #'
-#' @returns The object that is returned depends on the value of the \code{out} argument. It can be a model object, a data frame, a list of models, or a list of all two or more of these. If \code{scale} is \code{TRUE}, any model object will also have an element named \code{$scale}, which contains the means and standard deviations for predictors that are not factors. The data frame reports the AICc for all of the models evaluated, sorted by best to worst. The \code{converged} column indicates whether the model converged ("\code{TRUE}" is good), and the \code{boundary} column whether the model parameters are near the boundary (usually, negative or positive infinity; "\code{FALSE}" is good).
+#' @returns The object that is returned depends on the value of the out argument. It can be a model object, a data frame, a list of models, or a list of all two or more of these. If scale is TRUE, any model object will also have an element named $scale, which contains the means and standard deviations for predictors that are not factors. The data frame reports the AICc for all of the models evaluated, sorted by best to worst. The converged column indicates whether the model converged ("TRUE" is good), and the boundary column whether the model parameters are near the boundary (usually, negative or positive infinity; "FALSE" is good).
 #'
-#' @seealso \code{\link[splines]{ns}}
+#' @seealso [splines::ns()]
 #'
 #' @example man/examples/trainXYZ_examples.R
 #'

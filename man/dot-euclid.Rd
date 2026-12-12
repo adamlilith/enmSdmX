@@ -12,6 +12,6 @@
 \item{b}{Numeric vector from 1 to 3 elements long}
 }
 \description{
-Euclidean distance between a pair of points or two points. Note that the output is unsigned if \code{x2} and \code{y2} are provided, but signed if not.
+Euclidean distance between a pair of points or two points. Note that the output is unsigned if x2 and y2 are provided, but signed if not.
 }
 \keyword{internal}

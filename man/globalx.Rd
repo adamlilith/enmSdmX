@@ -7,21 +7,21 @@
 globalx(x, fun, na.rm = TRUE, ..., weights = NULL)
 }
 \arguments{
-\item{x}{A \code{SpatRaster}.}
+\item{x}{A SpatRaster.}
 
-\item{fun}{A function or the name of a function (in quotes). See \code{\link[terra]{global}} for more details.}
+\item{fun}{A function or the name of a function (in quotes). See \code{\link[terra:global]{terra::global()}} for more details.}
 
-\item{na.rm}{If \code{TRUE} (default), then the function in \code{fun} will ignore \code{NA} cells.}
+\item{na.rm}{If TRUE (default), then the function in fun will ignore NA cells.}
 
-\item{...}{Additional arguments to pass to \code{fun}.}
+\item{...}{Additional arguments to pass to fun.}
 
-\item{weights}{Either \code{NULL} or a \code{SpatRaster}.}
+\item{weights}{Either NULL or a SpatRaster.}
 }
 \value{
-A numeric vector, one value per layer in \code{x}.
+A numeric vector, one value per layer in x.
 }
 \description{
-Calculate "global" statistics across all the values in a raster. This function is a wrapper for \code{\link[terra]{global}}.  That function, by default, sets \code{na.rm = FALSE}, so any cell that is \code{NA} can cause the summary statistic to also be \code{NA} (usually undesirable). The function also returns a \code{data.frame}, so often needs a further line of code to get the actual value(s). This function sets \code{na.rm = TRUE} by default, and returns a numeric vector (not a \code{data.frame}).
+Calculate "global" statistics across all the values in a raster. This function is a wrapper for \code{\link[terra:global]{terra::global()}}.  That function, by default, sets na.rm = FALSE, so any cell that is NA can cause the summary statistic to also be NA (usually undesirable). The function also returns a data.frame, so often needs a further line of code to get the actual value(s). This function sets na.rm = TRUE by default, and returns a numeric vector (not a data.frame).
 }
 \examples{
 

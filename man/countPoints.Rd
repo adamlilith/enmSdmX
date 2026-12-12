@@ -7,15 +7,15 @@
 countPoints(x, byFeature = FALSE)
 }
 \arguments{
-\item{x}{Object of class \code{sf} or \code{SpatVector}}
+\item{x}{Object of class sf or SpatVector}
 
-\item{byFeature}{If \code{FALSE}, return number of points for all features combined. If \code{TRUE}, report number of points per feature.}
+\item{byFeature}{If FALSE, return number of points for all features combined. If TRUE, report number of points per feature.}
 }
 \value{
 Numeric.
 }
 \description{
-Returns the number of points in a \code{sf} or \code{SpatVector} object. This is typically done using either \code{length(x)} or \code{nrow(x)}, depending on whether the object in question has rows or not. This function helps in ambiguous cases, so users need not care if \code{nrow} or \code{length} is needed.
+Returns the number of points in a sf or SpatVector object. This is typically done using either length(x) or nrow(x), depending on whether the object in question has rows or not. This function helps in ambiguous cases, so users need not care if nrow or length is needed.
 }
 \examples{
 

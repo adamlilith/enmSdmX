@@ -16,24 +16,24 @@ predictEnmSdm(
 )
 }
 \arguments{
-\item{model}{Object of class \code{lm}, \code{glm}, \code{gam}, \code{randomForest}, \code{MaxEnt}, \code{maxnet}, \code{prcomp}, \code{kde}, \code{gbm}, and possibly others (worth a try!).}
+\item{model}{Object of class lm, glm, gam, randomForest, MaxEnt, maxnet, prcomp, kde, gbm, and possibly others (worth a try!).}
 
-\item{newdata}{Data frame or matrix, or \code{SpatRaster} with data to which to predict.}
+\item{newdata}{Data frame or matrix, or SpatRaster with data to which to predict.}
 
-\item{maxentFun}{This argument is only used if the \code{model} object is a MaxEnt model; otherwise, it is ignored. It takes a value of either \code{'terra'}, in which case a MaxEnt model is predicted using the default \code{predict} function from the \pkg{terra} package, or \code{'enmSdmX'} in which case the function \code{\link[enmSdmX]{predictMaxEnt}} function from the \pkg{enmSdmX} package (this package) is used.}
+\item{maxentFun}{This argument is only used if the model object is a MaxEnt model; otherwise, it is ignored. It takes a value of either 'terra', in which case a MaxEnt model is predicted using the default predict function from the \strong{terra} package, or 'enmSdmX' in which case the function \code{\link[=predictMaxEnt]{predictMaxEnt()}} function from the \strong{enmSdmX} package (this package) is used. If the former is used, then predictions should be clamped, unless you use the ... to supply arguments to terra::predict() and thus modify how MaxEnt is predicted. If you use 'enmSdmX', the predictions are not clamped.}
 
-\item{scale}{Logical. If the model is a GLM trained with \code{\link{trainGLM}} or \code{\link{trainNS}}, you can use the \code{scale} argument in that function to center and scale the predictors. In the \code{predictEnmSdm} function, you can set \code{scale} to \code{TRUE} to scale the rasters or data frame to which you are training using the centers (means) and scales (standard deviations) used in the mode. Otherwise, it is up to you to ensure variables are properly centered and scaled. This argument only has effect if the model is a GLM trained using \code{\link{trainGLM}} or \code{\link{trainNS}}.}
+\item{scale}{Logical. If the model is a GLM trained with \code{\link[=trainGLM]{trainGLM()}} or \code{\link[=trainNS]{trainNS()}}, you can use the scale argument in that function to center and scale the predictors. In the predictEnmSdm function, you can set scale to TRUE to scale the rasters or data frame to which you are training using the centers (means) and scales (standard deviations) used in the mode. Otherwise, it is up to you to ensure variables are properly centered and scaled. This argument only has effect if the model is a GLM trained using \code{\link[=trainGLM]{trainGLM()}} or \code{\link[=trainNS]{trainNS()}}.}
 
-\item{cores}{Integer >= 1. Number of cores to use when calculating multiple models. Default is 1. This is forced to 1 if \code{newdata} is a \code{SpatRaster} (i.e., as of now, there is no parallelization when predicting to a raster... sorry!).  If you have issues when \code{cores} > 1, please see the \code{\link{troubleshooting_parallel_operations}} guide.}
+\item{cores}{Integer >= 1. Number of cores to use when calculating multiple models. Default is 1. This is forced to 1 if newdata is a SpatRaster (i.e., as of now, there is no parallelization when predicting to a raster... sorry!).  If you have issues when cores > 1, please see the \code{\link[=troubleshooting_parallel_operations]{troubleshooting_parallel_operations()}} guide.}
 
-\item{nrows}{Number of rows of \code{newdata} to predict at a time. This is only used if \code{newdata} is a \code{data.frame} or \code{matrix}. The default is to predict all rows at once, but for very large data frames/matrices this can lead to memory issues in some cases. By setting the number of rows, \code{newdata} is divided into chunks, and predictions made to each chunk, which may ease memory limitations. This can be combined with multi-coring (which will increase memory requirements). In this case, all cores combined will get \code{nrows} of data. How many rows are too many? You will have to decide depending on the capabilities of your system. For example, predicting the outcome of a GLM on data with 10E6 rows may be fine, but predicting a PCA (with multiple axes) to the data data may require too much memory.}
+\item{nrows}{Number of rows of newdata to predict at a time. This is only used if newdata is a data.frame or matrix. The default is to predict all rows at once, but for very large data frames/matrices this can lead to memory issues in some cases. By setting the number of rows, newdata is divided into chunks, and predictions made to each chunk, which may ease memory limitations. This can be combined with multi-coring (which will increase memory requirements). In this case, all cores combined will get nrows of data. How many rows are too many? You will have to decide depending on the capabilities of your system. For example, predicting the outcome of a GLM on data with 10E6 rows may be fine, but predicting a PCA (with multiple axes) to the data data may require too much memory.}
 
 \item{paths}{Locations where packages are stored. This is typically not useful to the general user, and is only supplied for when the function is called as a functional.}
 
-\item{...}{Arguments to pass to the algorithm-specific \code{predict} function.}
+\item{...}{Arguments to pass to the algorithm-specific predict function.}
 }
 \value{
-Numeric or \code{SpatRaster}.
+Numeric or SpatRaster.
 }
 \description{
 This is a generic predict function that automatically uses the model common arguments for predicting models of the following types: linear models, generalized linear models (GLMs), generalized additive models (GAMs), random forests, boosted regression trees (BRTs)/gradient boosting machines (GBMs), conditional random forests, MaxEnt, and more.
@@ -220,5 +220,5 @@ print(responses)
 
 }
 \seealso{
-\code{\link[stats]{predict}} from the \pkg{stats} package, \code{\link[terra]{predict}} from the \pkg{terra} package, \code{\link[enmSdmX]{predictMaxEnt}}, \code{\link[enmSdmX]{predictMaxNet}}
+\code{\link[stats:predict]{stats::predict()}} from the \strong{stats} package, \code{\link[terra:predict]{terra::predict()}} from the \strong{terra} package, \code{\link[=predictMaxEnt]{predictMaxEnt()}}, \code{\link[=predictMaxNet]{predictMaxNet()}}
 }

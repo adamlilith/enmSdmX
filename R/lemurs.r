@@ -6,11 +6,11 @@
 #'
 #' @usage data(lemurs)
 #'
-#' @format An object of class \code{'data.frame'}.
+#' @format An object of class 'data.frame'.
 #'
 #' @keywords lemurs Madagascar
 #'
-#' @source \href{https://gbif.org}{GBIF}
+#' @source [GBIF](https://gbif.org)
 #' 
 #' @examples
 #' data(lemurs)

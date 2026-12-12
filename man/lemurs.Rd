@@ -5,7 +5,7 @@
 \alias{lemurs}
 \title{Lemur occurrences from GBIF}
 \format{
-An object of class \code{'data.frame'}.
+An object of class 'data.frame'.
 }
 \source{
 \href{https://gbif.org}{GBIF}

@@ -7,13 +7,13 @@
 spatVectorToSpatial(x)
 }
 \arguments{
-\item{x}{\code{SpatVector} object.}
+\item{x}{SpatVector object.}
 }
 \value{
-Object of class \code{Spatial}.
+Object of class Spatial.
 }
 \description{
-This function converts a \code{SpatVector} object from the \pkg{terra} package to a \code{Spatial} object of the appropriate class (\code{SpatialPoints}, \code{SpatialPointsDataFrame}, \code{SpatialPolygons}, or \code{SpatialPolygonsDataFrame}) from the \pkg{sp} package. Note that \pkg{sp} is to be retired in 2023, so this function is to be come useful only for legacy applications.
+This function converts a SpatVector object from the \strong{terra} package to a Spatial object of the appropriate class (SpatialPoints, SpatialPointsDataFrame, SpatialPolygons, or SpatialPolygonsDataFrame) from the \strong{sp} package. Note that \strong{sp} is to be retired in 2023, so this function is to be come useful only for legacy applications.
 }
 \examples{
 

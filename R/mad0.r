@@ -8,11 +8,11 @@
 #'
 #' @usage data(mad0, package='enmSdmX')
 #'
-#' @format An object of class \code{sf}.
+#' @format An object of class sf.
 #'
 #' @keywords Madagascar
 #'
-#' @source \href{https://gadm.org}{GADM}
+#' @source [GADM](https://gadm.org)
 #' 
 #' @examples
 #'

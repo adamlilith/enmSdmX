@@ -1,9 +1,9 @@
 #' Number of points in a "spatial points" object
 #'
-#' Returns the number of points in a \code{sf} or \code{SpatVector} object. This is typically done using either \code{length(x)} or \code{nrow(x)}, depending on whether the object in question has rows or not. This function helps in ambiguous cases, so users need not care if \code{nrow} or \code{length} is needed.
+#' Returns the number of points in a sf or SpatVector object. This is typically done using either length(x) or nrow(x), depending on whether the object in question has rows or not. This function helps in ambiguous cases, so users need not care if nrow or length is needed.
 #'
-#' @param x Object of class \code{sf} or \code{SpatVector}
-#' @param byFeature If \code{FALSE}, return number of points for all features combined. If \code{TRUE}, report number of points per feature.
+#' @param x Object of class sf or SpatVector
+#' @param byFeature If FALSE, return number of points for all features combined. If TRUE, report number of points per feature.
 #'
 #' @return Numeric.
 #'

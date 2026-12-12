@@ -1,31 +1,27 @@
 #' Summarize distribution/niche model cross-validation object
 #'
-#' This function summarizes models calibrated using the \code{\link[enmSdmX]{trainByCrossValid}} function. It returns aspects of the best models across k-folds (the particular aspects depends on the kind of models used).
+#' This function summarizes models calibrated using the [enmSdmX::trainByCrossValid()] function. It returns aspects of the best models across k-folds (the particular aspects depends on the kind of models used).
 #'
-#' @param x The output from the \code{\link{trainByCrossValid}} function (which is a list). Note that the object \emph{must} include a sublist named \code{tuning}.
-#' @param metric Metric by which to select the best model in each k-fold. This can be any of the columns that appear in the data frames in \code{x$tuning} (or any columns added manually), but typically is one of the following \emph{plus} either \code{Train}, \code{Test}, or \code{Delta} (e.g., \code{'logLossTrain'}, \code{'logLossTest'}, or \code{'logLossDelta'}):
-#' \itemize{
-#' 	\item \code{'logLoss'}: Log loss.
-#' 	\item \code{'cbi'}: Continuous Boyce Index (CBI). Calculated with \code{\link[enmSdmX]{evalContBoyce}}.
-#' 	\item \code{'auc'}: Area under the receiver-operator characteristic curve (AUC). Calculated with \code{\link[enmSdmX]{evalAUC}}.
-#' 	\item \code{'tss'}: Maximum value of the True Skill Statistic. Calculated with \code{\link[enmSdmX]{evalTSS}}.
-#' 	\item \code{'msss'}: Sensitivity and specificity calculated at the threshold that maximizes sensitivity (true presence prediction rate) plus specificity (true absence prediction rate).
-#' 	\item \code{'mdss'}: Sensitivity (se) and specificity (sp) calculated at the threshold that minimizes the difference between sensitivity and specificity.
-#' 	\item \code{'minTrainPres'}: Sensitivity and specificity at the greatest threshold at which all training presences are classified as "present".
-#' 	\item \code{'trainSe95'} and/or \code{'trainSe90'}: Sensitivity at the threshold that ensures either 95% or 90% of all training presences are classified as "present" (training sensitivity = 0.95 or 0.9).
-#' }
-#' @param decreasing Logical, if \code{TRUE} (default), for each k-fold sort models by the value listed in \code{metric} in decreasing order (highest connotes "best", lowest "worst"). If \code{FALSE} use the lowest value of \code{metric}.
-#' @param interceptOnly Logical. If \code{TRUE} (default) and the top models in each case were intercept-only models, return an emppty data frame (with a warning). If \code{FALSE}, return results using the first model in each fold that was not an intercept-only model. This is only used if the training function was a generalized linear model (GLM), natural splines model (NS), or generalized additive model (GAM).
+#' @param x The output from the [trainByCrossValid()] function (which is a list). Note that the object *must* include a sublist named tuning.
+#' @param metric Metric by which to select the best model in each k-fold. This can be any of the columns that appear in the data frames in x$tuning (or any columns added manually), but typically is one of the following *plus* either Train, Test, or Delta (e.g., 'logLossTrain', 'logLossTest', or 'logLossDelta'):
+#' * 'logLoss': Log loss.
+#' * 'cbi': Continuous Boyce Index (CBI). Calculated with [enmSdmX::evalContBoyce()].
+#' * 'auc': Area under the receiver-operator characteristic curve (AUC). Calculated with [enmSdmX::evalAUC()].
+#' * 'tss': Maximum value of the True Skill Statistic. Calculated with [enmSdmX::evalTSS()].
+#' * 'msss': Sensitivity and specificity calculated at the threshold that maximizes sensitivity (true presence prediction rate) plus specificity (true absence prediction rate).
+#' * 'mdss': Sensitivity (se) and specificity (sp) calculated at the threshold that minimizes the difference between sensitivity and specificity.
+#' * 'minTrainPres': Sensitivity and specificity at the greatest threshold at which all training presences are classified as "present".
+#' * 'trainSe95' and/or 'trainSe90': Sensitivity at the threshold that ensures either 95% or 90% of all training presences are classified as "present" (training sensitivity = 0.95 or 0.9).
+#' @param decreasing Logical, if TRUE (default), for each k-fold sort models by the value listed in metric in decreasing order (highest connotes "best", lowest "worst"). If FALSE use the lowest value of metric.
+#' @param interceptOnly Logical. If TRUE (default) and the top models in each case were intercept-only models, return an emppty data frame (with a warning). If FALSE, return results using the first model in each fold that was not an intercept-only model. This is only used if the training function was a generalized linear model (GLM), natural splines model (NS), or generalized additive model (GAM).
 #'
 #' @return Data frame with statistics on the best set of models across k-folds. In each case, the "best" model for each fold is used. Depending on the model algorithm, this output is a data frame with these fields:
-#' \itemize{
-#' 	\item BRTs (boosted regression trees): Learning rate, tree complexity, and bag fraction.
-#' 	\item GLMs (generalized linear models): Frequency of use of each term in the best models.
-#' 	\item MaxEnt and MaxNet: Frequency with which each combination of feature classes was used and mean master regularization multiplier.
-#' 	\item NSs (natural splines): One row per fold and one column per predictor, with values representing the maximum degrees of freedom used for each variable in the best model of each fold.
-#' 	\item RFs (random forests): One row per fold, with values representing the optimal value of \code{numTrees} and \code{mtry} (see \code{\link[ranger]{ranger}}).
-#' }
-#' @seealso \code{\link[enmSdmX]{trainByCrossValid}}, \code{\link[enmSdmX]{trainBRT}}, \code{\link[enmSdmX]{trainGAM}}, \code{\link[enmSdmX]{trainGLM}}, \code{\link[enmSdmX]{trainMaxEnt}}, \code{\link[enmSdmX]{trainNS}}, \code{\link[enmSdmX]{trainRF}}
+#' * BRTs (boosted regression trees): Learning rate, tree complexity, and bag fraction.
+#' * GLMs (generalized linear models): Frequency of use of each term in the best models.
+#' * MaxEnt and MaxNet: Frequency with which each combination of feature classes was used and mean master regularization multiplier.
+#' * NSs (natural splines): One row per fold and one column per predictor, with values representing the maximum degrees of freedom used for each variable in the best model of each fold.
+#' * RFs (random forests): One row per fold, with values representing the optimal value of numTrees and mtry (see [ranger::ranger()]).
+#' @seealso [enmSdmX::trainByCrossValid()], [enmSdmX::trainBRT()], [enmSdmX::trainGAM()], [enmSdmX::trainGLM()], [enmSdmX::trainMaxEnt()], [enmSdmX::trainNS()], [enmSdmX::trainRF()]
 #'
 #' @example man/examples/trainByCrossValid_examples.r
 #'

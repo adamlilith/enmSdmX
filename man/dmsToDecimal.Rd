@@ -13,7 +13,7 @@ dmsToDecimal(dd, mm, ss, hemis = NULL)
 
 \item{ss}{Numeric. Second longitude or latitude. Can be a decimal value.}
 
-\item{hemis}{Character or \code{NULL} (default). "N" (north), "S" (south), "E" (east), or "W" (west). If left as \code{NULL}, then the value returned will always be positive, even if it is in the western or southern hemisphere.}
+\item{hemis}{Character or NULL (default). "N" (north), "S" (south), "E" (east), or "W" (west). If left as NULL, then the value returned will always be positive, even if it is in the western or southern hemisphere.}
 }
 \value{
 Numeric.

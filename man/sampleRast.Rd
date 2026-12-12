@@ -7,15 +7,15 @@
 sampleRast(x, n, adjArea = TRUE, replace = TRUE, prob = TRUE)
 }
 \arguments{
-\item{x}{\code{SpatRaster} object.}
+\item{x}{SpatRaster object.}
 
 \item{n}{Positive integer. Number of points to draw.}
 
-\item{adjArea}{If \code{TRUE} (default) then adjust probabilities so sampling accounts for cell area.}
+\item{adjArea}{If TRUE (default) then adjust probabilities so sampling accounts for cell area.}
 
-\item{replace}{If \code{TRUE} (default) then sample with replacement.}
+\item{replace}{If TRUE (default) then sample with replacement.}
 
-\item{prob}{If \code{TRUE} (default) then sample cells with probabilities proportional to cell values. If \code{adjArea} is also \code{TRUE} then probabilities are drawn proportional to the product of cell area * the value of the cell.}
+\item{prob}{If TRUE (default) then sample cells with probabilities proportional to cell values. If adjArea is also TRUE then probabilities are drawn proportional to the product of cell area * the value of the cell.}
 }
 \value{
 2-column matrix with longitude and latitude of random points.
@@ -49,5 +49,5 @@ par(oldPar)
 
 }
 \seealso{
-\code{\link[terra]{spatSample}}
+\code{\link[terra:spatSample]{terra::spatSample()}}
 }

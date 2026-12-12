@@ -1,38 +1,36 @@
 #' Compare two response curves along one or more predictors
 #'
-#' This function calculates a suite of metrics reflecting of niche overlap for two response curves. Response curves are predicted responses of a uni- or multivariate model along a single variable. Depending on the user-specified settings the function calculates these values either at each pair of values of \code{pred1} and \code{pred2} \emph{or} along a smoothed version of \code{pred1} and \code{pred2}.
+#' This function calculates a suite of metrics reflecting of niche overlap for two response curves. Response curves are predicted responses of a uni- or multivariate model along a single variable. Depending on the user-specified settings the function calculates these values either at each pair of values of pred1 and pred2 *or* along a smoothed version of pred1 and pred2.
 #'
-#' @param pred1 Numeric vector. Predictions from first model along \code{data} (one value per row in \code{data}).
-#' @param pred2 Numeric vector. Predictions from second model along \code{data} (one value per row in \code{data}).
-#' @param data Data frame or matrix corresponding to \code{pred1} and \code{pred2}.
-#' @param predictor Character vector. Name(s) of predictor(s) for which to calculate comparisons. These must appear as column names in \code{data}.
-#' @param adjust Logical. If \code{TRUE} then subtract the mean of \code{pred1} from \code{pred1} and the mean of \code{pred2} from \code{pred2} before analysis. Useful for comparing the shapes of curves while controlling for different elevations (intercepts).
-#' @param gap Numeric >0. Proportion of range of predictor variable across which to assume a gap exists. Calculation of \code{areaAbsDiff} will  ignore gaps wide than this. To ensure the entire range of the data is included set this equal to \code{Inf} (default).
-#' @param smooth Logical. If \code{TRUE} then the responses are first smoothed using loess() then compared at \code{smoothN} values along each predictor. If \code{FALSE}, then comparisons are conducted at the raw values \code{pred1} and \code{pred2}.
-#' @param smoothN \code{NULL} or positive integer. Number of values along "pred" at which to calculate comparisons. Only used if \code{smooth} is \code{TRUE}. If \code{NULL}, then comparisons are calculated at each value in data. If a number, then comparisons are calculated at \code{smoothN} values of \code{data[ , pred]} that cover the range of \code{data[ , pred]}.
-#' @param smoothRange 2-element numeric vector or \code{NULL}. If \code{smooth} is \code{TRUE}, then force loess predictions < \code{smoothRange[1]} to equal \code{smoothRange[1]} and predictions > \code{smoothRange[2]} to equal \code{smoothRange[2]}. Ignored if \code{NULL}.
-#' @param graph Logical. If \code{TRUE} then plot predictions.
-#' @param ... Arguments to pass to functions like \code{sum()} (for example, \code{na.rm=TRUE}) and to \code{overlap()} (for example, \code{w} for weights). Note that if \code{smooth = TRUE}, then passing an argument called \code{w} will likely cause a warning and make results circumspect \emph{unless} weights are pre-calculated for each of the \code{smoothN} points along a particular predictor.
-#' @return Either a data frame (if \code{smooth = FALSE} or a list object with the smooth model plus a data frame (if \code{smooth = TRUE}) . The data frame represents metrics comparing response curves of \code{pred1} and \code{pred2}:
-#' \itemize{
-#' \item \code{predictor} Predictor for which comparison was made
-#' \item \code{n} Number of values of predictor at which comparison was calculated
-#' \item \code{adjust} \code{adjust} argument.
-#' \item \code{smooth} \code{smooth} argument.
-#' \item \code{meanDiff} Mean difference between predictions of \code{pred1} and \code{pred2} (higher ==> more different).
-#' \item \code{meanAbsDiff} Mean absolute value of difference between predictions of \code{pred1} and \code{pred2} (higher ==> more different).
-#' \item \code{areaAbsDiff} Sum of the area between curves predicted by \code{pred1} and \code{pred2}, standardized by total potential area between the two curves (i.e., the area available between the minimum and maximum prediction along the minimum and maximum values of the predictor) (higher ==> more different).
-#' \item \code{d} Schoener's \emph{D}
-#' \item \code{i} Hellinger's \emph{I} (adjusted to have a range [0, 1])
-#' \item \code{esp} Godsoe's ESP
-#' \item \code{cor} Pearson correlation between predictions of \code{pred1} and \code{pred2}.
-#' \item \code{rankCor} Spearman rank correlation between predictions of \code{pred1} and \code{pred2}.
-#' }
+#' @param pred1 Numeric vector. Predictions from first model along data (one value per row in data).
+#' @param pred2 Numeric vector. Predictions from second model along data (one value per row in data).
+#' @param data Data frame or matrix corresponding to pred1 and pred2.
+#' @param predictor Character vector. Name(s) of predictor(s) for which to calculate comparisons. These must appear as column names in data.
+#' @param adjust Logical. If TRUE then subtract the mean of pred1 from pred1 and the mean of pred2 from pred2 before analysis. Useful for comparing the shapes of curves while controlling for different elevations (intercepts).
+#' @param gap Numeric >0. Proportion of range of predictor variable across which to assume a gap exists. Calculation of areaAbsDiff will  ignore gaps wide than this. To ensure the entire range of the data is included set this equal to Inf (default).
+#' @param smooth Logical. If TRUE then the responses are first smoothed using loess() then compared at smoothN values along each predictor. If FALSE, then comparisons are conducted at the raw values pred1 and pred2.
+#' @param smoothN NULL or positive integer. Number of values along "pred" at which to calculate comparisons. Only used if smooth is TRUE. If NULL, then comparisons are calculated at each value in data. If a number, then comparisons are calculated at smoothN values of `data[ , pred]` that cover the range of `data[ , pred]`.
+#' @param smoothRange 2-element numeric vector or NULL. If smooth is TRUE, then force loess predictions < `smoothRange[1]` to equal `smoothRange[1]` and predictions > `smoothRange[2]` to equal `smoothRange[2]`. Ignored if NULL.
+#' @param graph Logical. If TRUE then plot predictions.
+#' @param ... Arguments to pass to functions like sum() (for example, na.rm=TRUE) and to overlap() (for example, w for weights). Note that if smooth = TRUE, then passing an argument called w will likely cause a warning and make results circumspect *unless* weights are pre-calculated for each of the smoothN points along a particular predictor.
+#' @return Either a data frame (if smooth = FALSE or a list object with the smooth model plus a data frame (if smooth = TRUE) . The data frame represents metrics comparing response curves of pred1 and pred2:
+#' * predictor Predictor for which comparison was made
+#' * n Number of values of predictor at which comparison was calculated
+#' * adjust adjust argument.
+#' * smooth smooth argument.
+#' * meanDiff Mean difference between predictions of pred1 and pred2 (higher ==> more different).
+#' * meanAbsDiff Mean absolute value of difference between predictions of pred1 and pred2 (higher ==> more different).
+#' * areaAbsDiff Sum of the area between curves predicted by pred1 and pred2, standardized by total potential area between the two curves (i.e., the area available between the minimum and maximum prediction along the minimum and maximum values of the predictor) (higher ==> more different).
+#' * d Schoener's *D*
+#' * i Hellinger's *I* (adjusted to have a range `[0, 1]`)
+#' * esp Godsoe's ESP
+#' * cor Pearson correlation between predictions of pred1 and pred2.
+#' * rankCor Spearman rank correlation between predictions of pred1 and pred2.
 #' @references Warren, D.L., Glor, R.E., and Turelli, M.  2008.  Environmental niche equivalency versus conservatism: Quantitative approaches to niche evolution.  Evolution 62:2868-2883.
 #' @references Warren, D.L., Glor, R.E., and Turelli, M.  2008.  Erratum.  Evolution 62:2868-2883.
 #' @references Godsoe, W.  2014.  Inferring the similarity of species distributions using Species Distribution Models.  Ecography 37:130-136.
 #'
-#' @seealso \code{\link[enmSdmX]{nicheOverlapMetrics}}
+#' @seealso [enmSdmX::nicheOverlapMetrics()]
 #'
 #' @examples
 #'

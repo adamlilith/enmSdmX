@@ -16,13 +16,13 @@
 \arguments{
 \item{latOrLong}{Either 'latitude' or 'longitude'}
 
-\item{quants}{Quantile value(s) (i.e., in the range [0, 1])}
+\item{quants}{Quantile value(s) (i.e., in the range \verb{[0, 1]})}
 
 \item{x}{Matrix of abundances.}
 
-\item{coordVect}{Vector of latitudes, one per row in \code{x} (from south to north!!!) **OR** vector or longitudes, one per column in \code{x} (from west to east!!!).}
+\item{coordVect}{Vector of latitudes, one per row in x (from south to north!!!) \strong{OR} vector or longitudes, one per column in x (from west to east!!!).}
 
-\item{weightedElev}{Raster of elevations weighted by x1 or x2 or \code{NULL}.}
+\item{weightedElev}{Raster of elevations weighted by x1 or x2 or NULL.}
 
 \item{warn}{Logical. Show warnings.}
 }

@@ -9,9 +9,9 @@ modelSize(x, binary = TRUE, graceful = TRUE)
 \arguments{
 \item{x}{A model object. This can be of many classes, including "gbm", "glm", "gam", "MaxEnt", and so on.}
 
-\item{binary}{If \code{TRUE} (default) then the number of 1s and 0s in the response data is returned. If \code{FALSE} then the returned values is the total number of response data.}
+\item{binary}{If TRUE (default) then the number of 1s and 0s in the response data is returned. If FALSE then the returned values is the total number of response data.}
 
-\item{graceful}{If \code{TRUE} (default), then the function returns \code{NA} if the function cannot determine the sample size from the model object. If \code{FALSE}, then the function exits with an error.}
+\item{graceful}{If TRUE (default), then the function returns NA if the function cannot determine the sample size from the model object. If FALSE, then the function exits with an error.}
 }
 \value{
 One or two named integers.

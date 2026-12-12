@@ -5,17 +5,17 @@
 \alias{crss}
 \title{Coordinate reference systems (CRSs) and nicknames}
 \format{
-An object of class \code{data.frame}. This is a table with "named" coordinate referenbce systems and their well-known-text (WKT2) representation. It can be used as-is, or with \code{\link{getCRS}} to quickly get a WKT for a particular CRS. The fields are as:
+An object of class data.frame. This is a table with "named" coordinate referenbce systems and their well-known-text (WKT2) representation. It can be used as-is, or with \code{\link[=getCRS]{getCRS()}} to quickly get a WKT for a particular CRS. The fields are as:
 \itemize{
-\item \code{long}: "Long" name of the CRS
-\item \code{short1} and \code{short2}: "Short" names of the CRS
-\item \code{region}: Region for which CRS is fit
-\item \code{projected}: Is the CRS projected or not?
-\item \code{projectionGeometry}: Type of projection (\code{NA}, 'cylindrical', 'conic', or 'planar')
-\item \code{datum}: Datum
-\item \code{type}: Either 'CRS' or 'data'. The former are proper CRSs, and the latter are those used by popular datasets.
-\item \code{wkt2}: WKT2 string.
-\item \code{notes}: Notes.
+\item long: "Long" name of the CRS
+\item short1 and short2: "Short" names of the CRS
+\item region: Region for which CRS is fit
+\item projected: Is the CRS projected or not?
+\item projectionGeometry: Type of projection (NA, 'cylindrical', 'conic', or 'planar')
+\item datum: Datum
+\item type: Either 'CRS' or 'data'. The former are proper CRSs, and the latter are those used by popular datasets.
+\item wkt2: WKT2 string.
+\item notes: Notes.
 }
 }
 \usage{

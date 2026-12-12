@@ -1,0 +1,134 @@
+url: https://adamlilith.github.io/enmSdmX/
+
+template:
+  bootstrap: 5
+  bslib:
+    primary: '#276DC3'
+
+home:
+  title: enmSdmX
+  description: Tools for species distribution and ecological niche modeling in R
+
+navbar:
+  structure:
+    left: [reference, news]
+    right: [search, github]
+  components:
+    reference:
+      text: Reference
+      href: reference/index.html
+    news:
+      text: News
+      href: news/index.html
+    github:
+      icon: fab fa-github fa-lg
+      href: https://github.com/adamlilith/enmSdmX
+      aria-label: GitHub
+
+reference:
+  - title: Package
+    contents:
+      - enmSdmX
+
+  - title: Troubleshooting
+    contents:
+      - troubleshooting_parallel_operations
+
+  - title: Imprecise occurrences
+    contents:
+      - coordImprecision
+      - nearestGeogPoints
+      - nearestEnvPoints
+
+  - title: Data preparation
+    contents:
+      - elimCellDuplicates
+      - geoFold
+      - geoFoldBalanced
+      - geoFoldContrast
+
+  - title: Bias correction
+    contents:
+      - geoThin
+      - weightByDist
+
+  - title: Model training
+    contents:
+      - trainByCrossValid
+      - summaryByCrossValid
+      - trainBRT
+      - trainESM
+      - trainGAM
+      - trainGLM
+      - trainMaxEnt
+      - trainMaxNet
+      - trainNS
+      - trainRF
+
+  - title: Model prediction
+    contents:
+      - predictEnmSdm
+      - predictMaxEnt
+      - predictMaxNet
+
+  - title: Model evaluation
+    contents:
+      - evalAUC
+      - evalMultiAUC
+      - evalContBoyce
+      - evalThreshold
+      - evalThresholdStats
+      - evalTjursR2
+      - evalTSS
+      - modelSize
+
+  - title: Response curves and niche overlap
+    contents:
+      - compareResponse
+      - nicheOverlapMetrics
+      - responseCurves
+
+  - title: Raster functions
+    contents:
+      - bioticVelocity
+      - getValueByCell
+      - setValueByCell
+      - globalx
+      - interpolateRasts
+      - longLatRasts
+      - sampleRast
+      - squareCellRast
+
+  - title: Coordinate reference systems
+    contents:
+      - crss
+      - customAlbers
+      - customLambert
+      - customVNS
+      - getCRS
+
+  - title: Geographic utilities
+    contents:
+      - countPoints
+      - decimalToDms
+      - dmsToDecimal
+      - extentToVect
+      - plotExtent
+      - spatVectorToSpatial
+
+  - title: Data
+    contents:
+      - canada
+      - lemurs
+      - mad0
+      - mad1
+      - madClim
+      - madClim2030
+      - madClim2050
+      - madClim2070
+      - madClim2090
+
+  - title: Internal helpers
+    desc: Internal functions that may change without notice.
+    contents:
+      - has_keyword("internal")
