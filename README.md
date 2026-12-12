@@ -2,12 +2,12 @@
 <!-- badges: start -->
 
 ![R](https://img.shields.io/badge/r-%23276DC3.svg?style=for-the-badge&logo=r&logoColor=white) [![Project Status: Active – The project has reached a stable, usable state and is being actively developed.](https://www.repostatus.org/badges/latest/active.svg)](https://www.repostatus.org/#active) [![cran version](https://www.r-pkg.org/badges/version/enmSdmX)](https://cran.r-project.org/package=enmSdmX) [![R-CMD-check](https://github.com/adamlilith/enmSdmX/actions/workflows/r-cmd-check.yaml/badge.svg)](https://github.com/adamlilith/enmSdmX/actions/workflows/r-cmd-check.yaml) [![pkgdown](https://github.com/adamlilith/enmSdmX/actions/workflows/pkgdown.yaml/badge.svg)](https://github.com/adamlilith/enmSdmX/actions/workflows/pkgdown.yaml)
-
+[![R-CMD-check](https://github.com/adamlilith/enmSdmX/actions/workflows/R-CMD-check.yaml/badge.svg)](https://github.com/adamlilith/enmSdmX/actions/workflows/R-CMD-check.yaml)
 <!-- badges: end -->
 
 <strong>Tools for modeling niches and distributions of species </strong>
 
-<a href="https://adamlilith.github.io/fasterRaster/index.html"><img align="right" src="man/figures/logo.png" height="223" alt="enmSdmX logo"/></a>
+<a href="https://adamlilith.github.io/enmSdmX/index.html"><img align="right" src="man/figures/logo.png" height="223" alt="enmSdmX logo"/></a>
 
 `enmSdmX` is a set of tools in <b>R</b> for implementing species distribution models (SDMs) and ecological niche models (ENMs), including: bias correction, spatial cross-validation, model evaluation, raster interpolation, biotic velocity (speed and direction of movement of a "mass" represented by a raster), and tools for using spatially imprecise records. The heart of the package is a set of "training" functions which automatically optimize model complexity based number of available occurrences. These algorithms include MaxEnt, MaxNet, boosted regression trees/gradient boosting machines (BRT), generalized additive models (GAM), generalized linear models (GLM),	natural splines (NS), and random forests (RF). To enhance interoperability with other packages, the package does not create any new classes. The package works with PROJ6 geodetic objects and coordinate reference systems.
 
