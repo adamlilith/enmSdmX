@@ -106,7 +106,7 @@ table(presFolds)
 table(bgFolds)
 #> bgFolds
 #>   1   2   3 
-#> 380  57 563 
+#> 386  83 531 
 
 table(presFoldsBal)
 #> presFoldsBal
@@ -115,7 +115,7 @@ table(presFoldsBal)
 table(bgFoldsBal)
 #> bgFoldsBal
 #>   1   2   3 
-#>  25 425 550 
+#>  41 385 574 
 
 # map
 oldpar <- par()

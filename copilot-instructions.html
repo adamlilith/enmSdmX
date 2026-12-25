@@ -40,7 +40,7 @@
 <li>
 <strong>Debugging:</strong> I use <code>print(NON)</code> often to force a breakpoint in the code. If you see this, it means the code is not meant to be run as is and is likely a work in progress or an example. But if you see this, please flag it so I can remove it before the code is finalized.</li>
 <li>
-<strong>Quality:</strong> I will check your code with another code-optimized LMM.</li>
+<strong>Quality:</strong> I will check your code with another code-optimized LLM.</li>
 </ul></div>
 <div class="section level2">
 <h2 id="project-management">Project management<a class="anchor" aria-label="anchor" href="#project-management"></a></h2>
@@ -50,7 +50,7 @@
 <div class="section level2">
 <h2 id="package-preferences">Package preferences<a class="anchor" aria-label="anchor" href="#package-preferences"></a></h2>
 <ul><li>
-<strong>Plotting:</strong> Use base <code>R</code> <code><a href="https://rdrr.io/r/graphics/plot.default.html" class="external-link">plot()</a></code> functions unless otherwise advised. Ensure all plots include informative labels (<code>labs()</code>) and consistent themes.</li>
+<strong>Plotting:</strong> Use base <code>R</code> <code><a href="https://rdrr.io/r/graphics/plot.default.html" class="external-link">plot()</a></code> functions unless otherwise advised. Ensure all plots include informative labels (<code>main</code>, <code>xlab</code>, and <code>ylab</code>) and consistent themes.</li>
 <li>
 <strong>Reproducibility:</strong> For examples with stochastic outputs (e.g., simulations), always set a seed using <code><a href="https://rdrr.io/r/base/Random.html" class="external-link">set.seed()</a></code> at the beginning of the example.</li>
 <li>
@@ -79,7 +79,7 @@
 <div class="section level2">
 <h2 id="style">Style<a class="anchor" aria-label="anchor" href="#style"></a></h2>
 <ul><li>
-<strong>Chaining:</strong> Do not use the pipe (|) operator for chaining operations; instead, use nested function calls.</li>
+<strong>Chaining:</strong> Do not use pipe operators (<code>|&gt;</code> or <code>%&gt;%</code>) for chaining operations; instead, use nested function calls.</li>
 <li>
 <strong>Strings:</strong> Use single quotes (’) for strings.</li>
 <li>
@@ -95,7 +95,7 @@
 <li>
 <strong>Logical Values:</strong> Always spell out logical values (<code>TRUE</code>, <code>FALSE</code>) instead of using <code>T</code> and <code>F</code>.</li>
 <li>
-<strong>Square brackets:</strong> When subsetting and one of the indices is missing, use a blank space instead of leaving it empty (e.g., <code>x[ , 'columnName']</code> instead of <code>x[, 'column_name']</code>).</li>
+<strong>Square brackets:</strong> When subsetting and one of the indices is missing, use a blank space instead of leaving it empty (e.g., <code>x[ , 'columnName']</code> instead of <code>x[, 'columnName']</code>).</li>
 <li>
 <strong>Subsetting data frames:</strong> When subsetting data.frames, use <code>drop = FALSE</code> to ensure the output is not converted to a vector (e.g., <code>dataFrame[i, , drop = FALSE]</code>) unless the code needs this to work. This is not necessary for data.tables.</li>
 </ul></div>

@@ -1097,6 +1097,7 @@ poly <- interpolateRasts(rasts, interpFrom, interpTo, type='poly', onFail='linea
   |================================================================| 100%
 #>  Compiling rasters...
 bs <- interpolateRasts(rasts, interpFrom, interpTo, type='bs', onFail='linear')
+#> Warning: prediction from rank-deficient fit; attr(*, "non-estim") has doubtful cases
 #> 
   |                                                                      
   |=                                                               |   1%
@@ -1104,6 +1105,8 @@ bs <- interpolateRasts(rasts, interpFrom, interpTo, type='bs', onFail='linear')
 #> 
   |                                                                      
   |=                                                               |   2%
+#> Warning: prediction from rank-deficient fit; attr(*, "non-estim") has doubtful cases
+#> 
   |                                                                      
   |==                                                              |   3%
 #> Warning: prediction from rank-deficient fit; attr(*, "non-estim") has doubtful cases
@@ -1114,12 +1117,20 @@ bs <- interpolateRasts(rasts, interpFrom, interpTo, type='bs', onFail='linear')
 #> 
   |                                                                      
   |===                                                             |   5%
+#> Warning: prediction from rank-deficient fit; attr(*, "non-estim") has doubtful cases
+#> 
   |                                                                      
   |====                                                            |   6%
+#> Warning: prediction from rank-deficient fit; attr(*, "non-estim") has doubtful cases
+#> 
   |                                                                      
   |=====                                                           |   7%
+#> Warning: prediction from rank-deficient fit; attr(*, "non-estim") has doubtful cases
+#> 
   |                                                                      
   |=====                                                           |   8%
+#> Warning: prediction from rank-deficient fit; attr(*, "non-estim") has doubtful cases
+#> 
   |                                                                      
   |======                                                          |   9%
   |                                                                      
@@ -1140,10 +1151,14 @@ bs <- interpolateRasts(rasts, interpFrom, interpTo, type='bs', onFail='linear')
 #> 
   |                                                                      
   |=========                                                       |  14%
+#> Warning: prediction from rank-deficient fit; attr(*, "non-estim") has doubtful cases
+#> 
   |                                                                      
   |==========                                                      |  15%
   |                                                                      
   |==========                                                      |  16%
+#> Warning: prediction from rank-deficient fit; attr(*, "non-estim") has doubtful cases
+#> 
   |                                                                      
   |===========                                                     |  17%
   |                                                                      
@@ -1156,10 +1171,16 @@ bs <- interpolateRasts(rasts, interpFrom, interpTo, type='bs', onFail='linear')
 #> 
   |                                                                      
   |=============                                                   |  20%
+#> Warning: prediction from rank-deficient fit; attr(*, "non-estim") has doubtful cases
+#> 
   |                                                                      
   |==============                                                  |  21%
+#> Warning: prediction from rank-deficient fit; attr(*, "non-estim") has doubtful cases
+#> 
   |                                                                      
   |==============                                                  |  22%
+#> Warning: prediction from rank-deficient fit; attr(*, "non-estim") has doubtful cases
+#> 
   |                                                                      
   |===============                                                 |  23%
 #> Warning: prediction from rank-deficient fit; attr(*, "non-estim") has doubtful cases
@@ -1168,6 +1189,8 @@ bs <- interpolateRasts(rasts, interpFrom, interpTo, type='bs', onFail='linear')
   |================                                                |  24%
   |                                                                      
   |================                                                |  25%
+#> Warning: prediction from rank-deficient fit; attr(*, "non-estim") has doubtful cases
+#> 
   |                                                                      
   |=================                                               |  26%
 #> Warning: prediction from rank-deficient fit; attr(*, "non-estim") has doubtful cases
@@ -1178,16 +1201,22 @@ bs <- interpolateRasts(rasts, interpFrom, interpTo, type='bs', onFail='linear')
 #> 
   |                                                                      
   |==================                                              |  28%
+  |                                                                      
+  |===================                                             |  29%
 #> Warning: prediction from rank-deficient fit; attr(*, "non-estim") has doubtful cases
 #> 
   |                                                                      
-  |===================                                             |  29%
-  |                                                                      
   |===================                                             |  30%
+#> Warning: prediction from rank-deficient fit; attr(*, "non-estim") has doubtful cases
+#> 
   |                                                                      
   |====================                                            |  31%
+#> Warning: prediction from rank-deficient fit; attr(*, "non-estim") has doubtful cases
+#> 
   |                                                                      
   |=====================                                           |  32%
+#> Warning: prediction from rank-deficient fit; attr(*, "non-estim") has doubtful cases
+#> 
   |                                                                      
   |=====================                                           |  33%
 #> Warning: prediction from rank-deficient fit; attr(*, "non-estim") has doubtful cases
@@ -1198,6 +1227,8 @@ bs <- interpolateRasts(rasts, interpFrom, interpTo, type='bs', onFail='linear')
 #> 
   |                                                                      
   |=======================                                         |  35%
+#> Warning: prediction from rank-deficient fit; attr(*, "non-estim") has doubtful cases
+#> 
   |                                                                      
   |=======================                                         |  36%
 #> Warning: prediction from rank-deficient fit; attr(*, "non-estim") has doubtful cases
@@ -1214,42 +1245,66 @@ bs <- interpolateRasts(rasts, interpFrom, interpTo, type='bs', onFail='linear')
 #> 
   |                                                                      
   |==========================                                      |  40%
+#> Warning: prediction from rank-deficient fit; attr(*, "non-estim") has doubtful cases
+#> 
   |                                                                      
   |===========================                                     |  41%
 #> Warning: prediction from rank-deficient fit; attr(*, "non-estim") has doubtful cases
 #> 
   |                                                                      
   |===========================                                     |  42%
+#> Warning: prediction from rank-deficient fit; attr(*, "non-estim") has doubtful cases
+#> 
   |                                                                      
   |============================                                    |  43%
+#> Warning: prediction from rank-deficient fit; attr(*, "non-estim") has doubtful cases
+#> 
   |                                                                      
   |============================                                    |  44%
   |                                                                      
   |=============================                                   |  45%
+#> Warning: prediction from rank-deficient fit; attr(*, "non-estim") has doubtful cases
+#> 
   |                                                                      
   |==============================                                  |  46%
+#> Warning: prediction from rank-deficient fit; attr(*, "non-estim") has doubtful cases
+#> 
   |                                                                      
   |==============================                                  |  47%
 #> Warning: prediction from rank-deficient fit; attr(*, "non-estim") has doubtful cases
 #> 
   |                                                                      
   |===============================                                 |  48%
+#> Warning: prediction from rank-deficient fit; attr(*, "non-estim") has doubtful cases
+#> 
   |                                                                      
   |================================                                |  49%
+#> Warning: prediction from rank-deficient fit; attr(*, "non-estim") has doubtful cases
+#> 
   |                                                                      
   |================================                                |  51%
+#> Warning: prediction from rank-deficient fit; attr(*, "non-estim") has doubtful cases
+#> 
   |                                                                      
   |=================================                               |  52%
+#> Warning: prediction from rank-deficient fit; attr(*, "non-estim") has doubtful cases
+#> 
   |                                                                      
   |==================================                              |  53%
+#> Warning: prediction from rank-deficient fit; attr(*, "non-estim") has doubtful cases
+#> 
   |                                                                      
   |==================================                              |  54%
 #> Warning: prediction from rank-deficient fit; attr(*, "non-estim") has doubtful cases
 #> 
   |                                                                      
   |===================================                             |  55%
+#> Warning: prediction from rank-deficient fit; attr(*, "non-estim") has doubtful cases
+#> 
   |                                                                      
   |====================================                            |  56%
+#> Warning: prediction from rank-deficient fit; attr(*, "non-estim") has doubtful cases
+#> 
   |                                                                      
   |====================================                            |  57%
   |                                                                      
@@ -1266,18 +1321,28 @@ bs <- interpolateRasts(rasts, interpFrom, interpTo, type='bs', onFail='linear')
 #> 
   |                                                                      
   |=======================================                         |  61%
+#> Warning: prediction from rank-deficient fit; attr(*, "non-estim") has doubtful cases
+#> 
   |                                                                      
   |=======================================                         |  62%
+#> Warning: prediction from rank-deficient fit; attr(*, "non-estim") has doubtful cases
+#> 
   |                                                                      
   |========================================                        |  63%
+#> Warning: prediction from rank-deficient fit; attr(*, "non-estim") has doubtful cases
+#> 
   |                                                                      
   |=========================================                       |  64%
+#> Warning: prediction from rank-deficient fit; attr(*, "non-estim") has doubtful cases
+#> 
   |                                                                      
   |=========================================                       |  65%
 #> Warning: prediction from rank-deficient fit; attr(*, "non-estim") has doubtful cases
 #> 
   |                                                                      
   |==========================================                      |  66%
+#> Warning: prediction from rank-deficient fit; attr(*, "non-estim") has doubtful cases
+#> 
   |                                                                      
   |===========================================                     |  67%
 #> Warning: prediction from rank-deficient fit; attr(*, "non-estim") has doubtful cases
@@ -1312,10 +1377,16 @@ bs <- interpolateRasts(rasts, interpFrom, interpTo, type='bs', onFail='linear')
 #> 
   |                                                                      
   |================================================                |  75%
+#> Warning: prediction from rank-deficient fit; attr(*, "non-estim") has doubtful cases
+#> 
   |                                                                      
   |================================================                |  76%
+#> Warning: prediction from rank-deficient fit; attr(*, "non-estim") has doubtful cases
+#> 
   |                                                                      
   |=================================================               |  77%
+#> Warning: prediction from rank-deficient fit; attr(*, "non-estim") has doubtful cases
+#> 
   |                                                                      
   |==================================================              |  78%
 #> Warning: prediction from rank-deficient fit; attr(*, "non-estim") has doubtful cases
@@ -1332,14 +1403,20 @@ bs <- interpolateRasts(rasts, interpFrom, interpTo, type='bs', onFail='linear')
 #> 
   |                                                                      
   |====================================================            |  82%
+#> Warning: prediction from rank-deficient fit; attr(*, "non-estim") has doubtful cases
+#> 
   |                                                                      
   |=====================================================           |  83%
 #> Warning: prediction from rank-deficient fit; attr(*, "non-estim") has doubtful cases
 #> 
   |                                                                      
   |======================================================          |  84%
+#> Warning: prediction from rank-deficient fit; attr(*, "non-estim") has doubtful cases
+#> 
   |                                                                      
   |======================================================          |  85%
+#> Warning: prediction from rank-deficient fit; attr(*, "non-estim") has doubtful cases
+#> 
   |                                                                      
   |=======================================================         |  86%
 #> Warning: prediction from rank-deficient fit; attr(*, "non-estim") has doubtful cases
@@ -1354,8 +1431,12 @@ bs <- interpolateRasts(rasts, interpFrom, interpTo, type='bs', onFail='linear')
 #> 
   |                                                                      
   |=========================================================       |  89%
+#> Warning: prediction from rank-deficient fit; attr(*, "non-estim") has doubtful cases
+#> 
   |                                                                      
   |==========================================================      |  90%
+#> Warning: prediction from rank-deficient fit; attr(*, "non-estim") has doubtful cases
+#> 
   |                                                                      
   |==========================================================      |  91%
 #> Warning: prediction from rank-deficient fit; attr(*, "non-estim") has doubtful cases
@@ -1376,8 +1457,12 @@ bs <- interpolateRasts(rasts, interpFrom, interpTo, type='bs', onFail='linear')
 #> 
   |                                                                      
   |=============================================================   |  96%
+#> Warning: prediction from rank-deficient fit; attr(*, "non-estim") has doubtful cases
+#> 
   |                                                                      
   |==============================================================  |  97%
+#> Warning: prediction from rank-deficient fit; attr(*, "non-estim") has doubtful cases
+#> 
   |                                                                      
   |=============================================================== |  98%
 #> Warning: prediction from rank-deficient fit; attr(*, "non-estim") has doubtful cases

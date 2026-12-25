@@ -9,7 +9,7 @@
   code. If you see this, it means the code is not meant to be run as is
   and is likely a work in progress or an example. But if you see this,
   please flag it so I can remove it before the code is finalized.
-- **Quality:** I will check your code with another code-optimized LMM.
+- **Quality:** I will check your code with another code-optimized LLM.
 
 ## Project management
 
@@ -22,7 +22,7 @@
 - **Plotting:** Use base `R`
   [`plot()`](https://rdrr.io/r/graphics/plot.default.html) functions
   unless otherwise advised. Ensure all plots include informative labels
-  (`labs()`) and consistent themes.
+  (`main`, `xlab`, and `ylab`) and consistent themes.
 - **Reproducibility:** For examples with stochastic outputs (e.g.,
   simulations), always set a seed using
   [`set.seed()`](https://rdrr.io/r/base/Random.html) at the beginning of
@@ -55,7 +55,7 @@
 
 ## Style
 
-- **Chaining:** Do not use the pipe (\|) operator for chaining
+- **Chaining:** Do not use pipe operators (`|>` or `%>%`) for chaining
   operations; instead, use nested function calls.
 - **Strings:** Use single quotes (’) for strings.
 - **Indentation:** Use tabs for indentation.
@@ -70,7 +70,7 @@
   instead of using `T` and `F`.
 - **Square brackets:** When subsetting and one of the indices is
   missing, use a blank space instead of leaving it empty (e.g.,
-  `x[ , 'columnName']` instead of `x[, 'column_name']`).
+  `x[ , 'columnName']` instead of `x[, 'columnName']`).
 - **Subsetting data frames:** When subsetting data.frames, use
   `drop = FALSE` to ensure the output is not converted to a vector
   (e.g., `dataFrame[i, , drop = FALSE]`) unless the code needs this to

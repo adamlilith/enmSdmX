@@ -2,6 +2,8 @@
 
 ## enmSdmX 1.2.14 2026-12-03
 
+CRAN release: 2026-12-12
+
 - New function
   [`geoFoldBalanced()`](https://adamlilith.github.io/enmSdmX/reference/geoFold.md)
   created geographically-distinct crossvalidation folds of equal size.  
